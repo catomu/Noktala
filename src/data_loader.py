@@ -111,7 +111,7 @@ def _fetch_hf_parquet_sentences(repo_id: str, raw_dir: Path, max_shards: int = 1
     return sents
 
 
-def build_or_load_splits(data_dir: str | Path = "data", target_size: int = 120_000, seed: int = 42) -> dict:
+def build_or_load_splits(data_dir: str | Path = "data", target_size: int = 320_000, seed: int = 42) -> dict:
     """Açık Türkçe kaynakları temizler, ikiz kelimeleri dengeler ve Train/Val/Test ayırır."""
     base = Path(data_dir)
     raw_dir = base / "raw"
@@ -131,39 +131,54 @@ def build_or_load_splits(data_dir: str | Path = "data", target_size: int = 120_0
 
     seen_ascii, ud_clean, twin_sents, general_sents = set(), [], [], []
     twin_counter: Counter = Counter()
+    total_clean_words = 0
 
     for s in ud_raw:
         norm = normalize_text(s)
         if is_clean_turkish_sentence(norm) and (asc := prepare_sequence(norm)[0]) not in seen_ascii:
             seen_ascii.add(asc)
             ud_clean.append(norm)
+            total_clean_words += len(norm.split())
             for f in set(_TR_WORD_RE.findall(tr_lower(norm))) & ALL_TWIN_FORMS:
                 twin_counter[f] += 1
 
+    # İkiz kelimeleri dengeli topla ('oldu' doğal sıklıkta 6000'e kadar, diğerleri 2500'e kadar)
     for s in pool:
         norm = normalize_text(s)
         if not is_clean_turkish_sentence(norm) or (asc := prepare_sequence(norm)[0]) in seen_ascii:
             continue
+        seen_ascii.add(asc)
+        total_clean_words += len(norm.split())
         matched = set(_TR_WORD_RE.findall(tr_lower(norm))) & ALL_TWIN_FORMS
-        if matched:
-            if any(twin_counter[f] < 1100 for f in matched):
-                seen_ascii.add(asc)
-                for f in matched:
-                    twin_counter[f] += 1
-                twin_sents.append(norm)
-        elif len(general_sents) < target_size:
-            seen_ascii.add(asc)
+        if matched and any(twin_counter[f] < (6000 if f == "oldu" else 2500) for f in matched):
+            for f in matched:
+                twin_counter[f] += 1
+            twin_sents.append(norm)
+        else:
             general_sents.append(norm)
 
+    pool_clean_count = len(ud_clean) + len(twin_sents) + len(general_sents)
     selected = (ud_clean + twin_sents + general_sents)[:target_size]
+    unused_sents = (ud_clean + twin_sents + general_sents)[len(selected) :]
+    selected_words = sum(len(s.split()) for s in selected)
+    unused_words = sum(len(s.split()) for s in unused_sents)
+
     rng.shuffle(selected)
-    n, n_tr, n_va = len(selected), int(len(selected) * 0.82), int(len(selected) * 0.09)
+    n = len(selected)
+    n_va = min(15_000, int(n * 0.09))
+    n_te = min(15_000, int(n * 0.09))
+    n_tr = n - n_va - n_te
     splits = {
         "train": selected[:n_tr],
         "val": selected[n_tr : n_tr + n_va],
         "test": selected[n_tr + n_va :],
         "stats": {
+            "pool_clean_sentences": pool_clean_count,
+            "pool_clean_words": total_clean_words,
             "total_clean": n,
+            "selected_words": selected_words,
+            "unused_clean_sentences": len(unused_sents),
+            "unused_clean_words": unused_words,
             "ud_gold_clean": len(ud_clean),
             "twin_balanced_clean": len(twin_sents),
             "twin_form_counts": dict(twin_counter.most_common()),

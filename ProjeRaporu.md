@@ -39,10 +39,10 @@ Modelin hem edebi/ansiklopedik dili hem de doğal günlük konuşma dilini öğr
 * Şapkalı harfler (`â→a, î→i, û→u`) standartlaştırılmış; Wikipedia yabancı dil şablonları (`(İngilizce: ...)`), URL'ler ve tamamı büyük harfli başlıklar çıkarılmıştır.
 * Tüm cümleler ASCII karşılıklarına göre tekilleştirilerek **hiçbir cümlenin hem eğitim hem test kümesine sızmaması** garanti altına alınmıştır.
 
-Temizlenen toplam **120.000 gerçek Türkçe cümle** sabit tohumla (`seed=42`) model kurulumundan önce ayrılmıştır:
-* **Eğitim Kümesi (Train):** `98.400` cümle (`140.669` tekil ASCII kelime)
-* **Doğrulama Kümesi (Validation):** `10.800` cümle
-* **Test Kümesi (Test):** `10.800` cümle *(eğitimde hiç görülmemiş `8.187` yeni/eklemeli OOV aday kelime içerir)*
+Temizlenen toplam **1.420.554 tekil Türkçe cümlelik (18.358.699 kelime)** havuzdan ikiz kelime dengesi korunarak **320.000 gerçek Türkçe cümle (4.170.807 kelime)** seçilmiş *(geriye 1.100.554 temiz cümle / 14.187.892 kelime kullanılmamış yedek olarak bırakılmıştır)* ve sabit tohumla (`seed=42`) model kurulumundan önce ayrılmıştır:
+* **Eğitim Kümesi (Train):** `290.000` cümle (`247.496` tekil ASCII kelime)
+* **Doğrulama Kümesi (Validation):** `15.000` cümle
+* **Test Kümesi (Test):** `15.000` cümle *(eğitimde hiç görülmemiş `6.192` yeni/eklemeli OOV aday kelime içerir)*
 
 ### 2.3. Türkçe `I / İ / ı / i` Birebir Harf Koruması
 Python'un standart `.lower()` metodu Türkçe `'İ'` karakterini iki Unicode bileşenine bölerek dizi uzunluğunu bozmakta ve `'I'` harfini `'i'` yapmaktadır. Projede `str.maketrans` tabanlı **32 harflik birebir Türkçe dönüşüm tablosu** (`I ↔ ı`, `İ ↔ i`) kurulmuş; büyük harf konumları `is_upper` maskesinde saklanarak çıkışta kayıpsız geri yüklenmiştir.
@@ -62,7 +62,7 @@ $$c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t \quad \text{(Hücre Hafızası
 
 $$o_t = \sigma(W_o [h_{t-1}, e_t] + b_o), \quad h_t = o_t \odot \tanh(c_t) \quad \text{(Çıkış Kapısı ve Gizli Durum)}$$
 
-**Çift Yönlü Bi-LSTM** mimarisinde iki katmanlı (`num_layers=2`, `hidden_dim=256`, `dropout=0.2`) ileri ($\overrightarrow{h}_t$) ve geri ($\overleftarrow{h}_t$) gizli durumlar birleştirilerek ($\mathbb{R}^{512}$) doğrusal karar katmanına aktarılır:
+**Çift Yönlü Bi-LSTM** mimarisinde iki katmanlı (`num_layers=2`, `hidden_dim=256`, `dropout=0.25`) ileri ($\overrightarrow{h}_t$) ve geri ($\overleftarrow{h}_t$) gizli durumlar birleştirilerek ($\mathbb{R}^{512}$) doğrusal karar katmanına aktarılır:
 
 $$\hat{p}_t = \sigma\bigl(w^\top [\overrightarrow{h}_t ; \overleftarrow{h}_t] + b\bigr)$$
 
@@ -78,44 +78,45 @@ Modeli ağırlaştırmadan kararların hangi bağlam kelimesine dayandığını 
 
 ## 4. Deneysel Bulgular
 
-Tüm sinir ağı modelleri aynı eğitim/doğrulama ayrımı üzerinde **NVIDIA GeForce RTX 4070 Laptop GPU** kullanılarak `AdamW (lr=2.5e-3, weight_decay=1e-4)`, `CosineAnnealingLR`, gradyan kırpma (`max_norm=1.0`), `AMP` karma hassasiyet ve en düşük doğrulama kaybına göre ağırlık seçimiyle 10 epoch eğitilmiştir.
+Tüm sinir ağı modelleri aynı eğitim/doğrulama ayrımı üzerinde **NVIDIA GeForce RTX 4070 Laptop GPU** kullanılarak `AdamW (lr=2.5e-3, weight_decay=1e-4)`, `CosineAnnealingLR`, `batch_size=384`, gradyan kırpma (`max_norm=1.0`), `AMP` karma hassasiyet ve en düşük doğrulama kaybına göre ağırlık seçimiyle 8 epoch eğitilmiştir.
 
 ### 4.1. 4 Model × 3 Test Dilimi + Sağ-Bağlam Düellosu Sonuç Tablosu
 
-| Model Ailesi | Parametre / Kayıt | Eğitim Süresi | Aday Harf Doğruluğu | Aday Harf F1 | Tüm Aday Kelimeler | OOV Yeni Kelimeler (8.187 kelime) | Doğal İkiz Kelimeler (Dengeli) | Sağ-Bağlam Düellosu (28 cümle) |
+| Model Ailesi | Parametre / Kayıt | Eğitim Süresi | Aday Harf Doğruluğu | Aday Harf F1 | Tüm Aday Kelimeler | OOV Yeni Kelimeler (6.192 kelime) | Doğal İkiz Kelimeler (Dengeli) | Sağ-Bağlam Düellosu (28 cümle) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **1. Sözlük (Kelime Ezberi)** | 140.669 kelime | 5,5 sn | %96,01 | %94,41 | %94,54 | **%45,99** | **%50,00** | 14/28 (%50,0) |
-| **2. Tek Yönlü LSTM** | 859.521 | 200,2 sn | %93,71 | %91,42 | %86,66 | %78,99 | %61,11 | 14/28 (%50,0) |
-| **3. Sabit Pencere (`±5` Harf)** | 86.753 | 73,3 sn | %97,93 | %97,21 | %95,80 | %84,95 | %73,60 | 15/28 (%53,6) |
-| **4. Çift Yönlü Bi-LSTM (*Noktala*)** | **2.240.129** | **410,2 sn** | **%99,39** | **%99,18** | **%98,81** | **%94,06** | **%82,86** | **21/28 (%75,0)** |
+| **1. Sözlük (Kelime Ezberi)** | 247.496 kelime | 15,7 sn | %97,52 | %96,59 | %96,49 | **%47,25** | **%50,00** | 14/28 (%50,0) |
+| **2. Tek Yönlü LSTM** | 859.521 | 444,4 sn | %94,42 | %92,43 | %88,06 | %78,92 | %66,28 | 14/28 (%50,0) |
+| **3. Sabit Pencere (`±5` Harf)** | 86.753 | 164,0 sn | %98,28 | %97,68 | %96,54 | %84,17 | %73,94 | 17/28 (%60,7) |
+| **4. Çift Yönlü Bi-LSTM (*Noktala*)** | **2.240.129** | **989,5 sn** | **%99,64** | **%99,52** | **%99,33** | **%94,04** | **%91,12** | **21/28 (%75,0)** |
 
-*(Bi-LSTM çıkarım hızı RTX 4070 üzerinde cümle başına ortalama **0,245 milisaniye**dir.)*
+*(Bi-LSTM çıkarım hızı RTX 4070 üzerinde cümle başına ortalama **0,250 milisaniye**dir. Ayrıca veri ölçeğinin 120 bin cümleden 320 bin cümleye çıkarılmasıyla Bi-LSTM doğrulama kaybı `0,0221 → 0,0130` seviyesine inerek %41 azalmış, ikiz kelimeler dengeli doğruluğu ise `%82,86 → %91,12` (+8,26 puan) yükselmiştir.)*
 
 ### 4.2. Eğitim ve Doğrulama Kaybı Yakınsaması
-* **Tek Yönlü LSTM:** En düşük doğrulama kaybı `0,15239` (Epoch 7).
-* **Sabit Pencere (`±5` harf):** En düşük doğrulama kaybı `0,05648` (Epoch 10).
-* **Çift Yönlü Bi-LSTM:** Daha **1. epoch sonunda** doğrulama kaybını `0,04508`'e düşürerek diğer tüm modellerin 10 epoch'luk nihai başarısını geride bırakmış; **5. epoch'ta `0,02208`** en iyi doğrulama kaybına ulaşmıştır.
+* **Tek Yönlü LSTM:** En düşük doğrulama kaybı `0,1325` (Epoch 7–8).
+* **Sabit Pencere (`±5` harf):** En düşük doğrulama kaybı `0,0447` (Epoch 8).
+* **Çift Yönlü Bi-LSTM:** Daha **1. epoch sonunda** doğrulama kaybını `0,0243`'e düşürerek diğer tüm modellerin 8 epoch'luk nihai başarısını geride bırakmış; **6. epoch'ta `0,0130`** en iyi doğrulama kaybına ulaşmıştır.
 
 ### 4.3. Doğal Test Setinde İkiz Kelime Aileleri Bazında Bi-LSTM Başarısı
-Sözlük yönteminin bağlam körlüğü nedeniyle her ikiz ailede tam **%50,00** (çoğunluk anlamda %100, azınlık anlamda %0) aldığı doğal test kümesinde Bi-LSTM'in dengeli makro başarıları:
-* `baş / bas`: **%94,44**
-* `sık / şık`: **%93,28**
-* `duş / düş`: **%92,47**
-* `taş / tas`: **%92,29**
-* `gol / göl`: **%91,82**
-* `köy / koy`: **%91,71**
-* `oldu / öldü`: **%90,65**
-* `on / ön`: **%87,36**
-* `üç / uç`: **%86,64**
-* `yaş / yas`: **%84,59**
-* `işin / ışın`: **%79,17**
+Sözlük yönteminin bağlam körlüğü nedeniyle her ikiz ailede tam **%50,00** (çoğunluk anlamda %100, azınlık anlamda %0) aldığı 15.000 cümlelik doğal test kümesinde Bi-LSTM'in dengeli makro başarıları:
+* `sık / şık`: **%96,54**
+* `on / ön`: **%96,53**
+* `gol / göl`: **%96,31**
+* `köy / koy`: **%93,00**
+* `baş / bas`: **%92,82**
+* `don / dön`: **%92,82**
+* `duş / düş`: **%91,80**
+* `oldu / öldü`: **%91,77**
+* `üç / uç`: **%89,42**
+* `kaş / kas`: **%88,39**
+* `acı / açı`: **%83,33**
+* `yaş / yas`: **%80,77**
 
 ---
 
 ## 5. Bilimsel Tartışma ve Kapsam Sınırları
 
 1. **Önemli Bulgu — Tek Yönlü LSTM Neden Türkçe'de Sabit Pencerenin Gerisinde Kaldı?**  
-   Deneylerde en dikkat çekici bilimsel sonuç, **Tek Yönlü LSTM'in (%93,71)** genel aday harflerde **Sabit Pencere (`±5` harf, %97,93)** modelinin gerisinde kalması, buna karşılık **Çift Yönlü Bi-LSTM'in (%99,39)** her ikisini de açık farkla geçmesidir. Bunun nedeni Türkçe'nin ses bilgisidir: `"öğrenciler"` (`ogrenciler`) veya `"ölçüldü"` (`olculdu`) gibi kelimelerin ilk harfindeki `o → ö` dönüşümü, kelimenin ilerisinde gelen ince ünlülere (`e, ü`) bağlıdır. Soldan sağa okuyan Tek Yönlü LSTM ilk harfe karar verirken kelimenin sağındaki ünlüleri henüz görmemiştir; `±5` harflik Sabit Pencere ise 5 harf sağa bakabildiği için kelime içi ünlü uyumunu yakalar. Ancak ipucu kelime 15–40 harf uzakta olduğunda (`"trafik kazasında ... öldü"`, `"yas ilan edilince bayraklar yarıya indirildi"`) Sabit Pencerenin görüş alanı biter; **Bi-LSTM** hem kelime içi sağ ünlüleri hem de cümle boyu sağ-sol anlamsal bağlamı hücre hafızasında birleştirerek en yüksek doğruluğa ulaşır.
+   Deneylerde en dikkat çekici bilimsel sonuç, **Tek Yönlü LSTM'in (%94,42)** genel aday harflerde **Sabit Pencere (`±5` harf, %98,28)** modelinin gerisinde kalması, buna karşılık **Çift Yönlü Bi-LSTM'in (%99,64)** her ikisini de açık farkla geçmesidir. Bunun nedeni Türkçe'nin ses bilgisidir: `"öğrenciler"` (`ogrenciler`) veya `"ölçüldü"` (`olculdu`) gibi kelimelerin ilk harfindeki `o → ö` dönüşümü, kelimenin ilerisinde gelen ince ünlülere (`e, ü`) bağlıdır. Soldan sağa okuyan Tek Yönlü LSTM ilk harfe karar verirken kelimenin sağındaki ünlüleri henüz görmemiştir; `±5` harflik Sabit Pencere ise 5 harf sağa bakabildiği için kelime içi ünlü uyumunu yakalar. Ancak ipucu kelime 15–40 harf uzakta olduğunda (`"trafik kazasında ... öldü"`, `"yas ilan edilince bayraklar yarıya indirildi"`) Sabit Pencerenin görüş alanı biter; **Bi-LSTM** hem kelime içi sağ ünlüleri hem de cümle boyu sağ-sol anlamsal bağlamı hücre hafızasında birleştirerek en yüksek doğruluğa ulaşır.
 2. **Nadir İkiz Anlamlar (Doğal Öncül Dağılım Etkisi):**  
    Doğal Türkçe metinlerde `saç` kelimesi metal anlamındaki `sac` kelimesinden ~25 kat, `kuş` kelimesi ise yalın `küs` kelimesinden ~35 kat daha sık geçtiği için çok güçlü karşıt bağlam olmadıkça istatistiksel modeller doğal olarak yüksek frekanslı anlama meyleder.
 3. **Kapsam Sınırı (Yazım Hataları / Typo):**  

@@ -1,30 +1,35 @@
 {
   "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
   "dataset_stats": {
-    "train_count": 98400,
-    "val_count": 10800,
-    "test_count": 10800,
-    "train_unique_ascii_words": 140669,
-    "total_clean": 120000,
+    "train_count": 290000,
+    "val_count": 15000,
+    "test_count": 15000,
+    "train_unique_ascii_words": 247496,
+    "pool_clean_sentences": 1420554,
+    "pool_clean_words": 18358699,
+    "total_clean": 320000,
+    "selected_words": 4170807,
+    "unused_clean_sentences": 1100554,
+    "unused_clean_words": 14187892,
     "ud_gold_clean": 10921,
-    "twin_balanced_clean": 24287,
+    "twin_balanced_clean": 46499,
     "twin_form_counts": {
-      "oldu": 1563,
-      "üç": 1283,
-      "on": 1161,
-      "sık": 1153,
-      "ön": 1146,
-      "köy": 1133,
-      "acı": 1129,
-      "baş": 1118,
-      "kuş": 1118,
-      "şık": 1116,
-      "taş": 1110,
-      "yaş": 1108,
-      "öldü": 1106,
-      "gol": 1103,
-      "bol": 1102,
-      "bas": 1100,
+      "oldu": 6661,
+      "üç": 2863,
+      "on": 2589,
+      "köy": 2546,
+      "sık": 2543,
+      "ön": 2530,
+      "acı": 2525,
+      "baş": 2503,
+      "öldü": 2502,
+      "şık": 2502,
+      "yaş": 2501,
+      "taş": 2500,
+      "gol": 2500,
+      "kuş": 1988,
+      "bol": 1358,
+      "bas": 1135,
       "göl": 1044,
       "don": 992,
       "işin": 849,
@@ -51,19 +56,19 @@
     "dictionary": {
       "label": "Sözlük Yöntemi (Kelime Ezberi)",
       "history": {
-        "train_seconds": 5.47,
-        "params": 140669
+        "train_seconds": 15.7,
+        "params": 247496
       },
       "metrics": {
-        "candidate_char_acc": 96.01,
-        "candidate_char_f1": 94.41,
-        "candidate_word_acc": 94.54,
-        "oov_word_acc": 45.99,
-        "oov_word_count": 8187,
+        "candidate_char_acc": 97.52,
+        "candidate_char_f1": 96.59,
+        "candidate_word_acc": 96.49,
+        "oov_word_acc": 47.25,
+        "oov_word_count": 6192,
         "macro_twin_acc": 50.0,
         "right_context_duel_acc": 50.0,
         "right_context_duel_hits": "14/28",
-        "infer_ms_per_sentence": 0.016,
+        "infer_ms_per_sentence": 0.015,
         "twin_family_scores": {
           "oldu": 50.0,
           "aci": 50.0,
@@ -72,13 +77,11 @@
           "on": 50.0,
           "uc": 50.0,
           "dus": 50.0,
-          "tas": 50.0,
           "yas": 50.0,
           "bas": 50.0,
           "kas": 50.0,
-          "isin": 50.0,
-          "sik": 50.0,
-          "sac": 50.0
+          "don": 50.0,
+          "sik": 50.0
         },
         "duel_details": [
           {
@@ -109,7 +112,7 @@
             "target": "duş",
             "predicted": "düş",
             "correct": false,
-            "sentence": "Sıcak bir düş alıp hemen yatağa uzandim."
+            "sentence": "Sıcak bir düş alıp hemen yatağa uzandım."
           },
           {
             "target": "düş",
@@ -169,7 +172,7 @@
             "target": "kuş",
             "predicted": "kuş",
             "correct": true,
-            "sentence": "Kuş sesleriyle ormanda huzurla uyandik."
+            "sentence": "Kuş sesleriyle ormanda huzurla uyandık."
           },
           {
             "target": "küs",
@@ -256,57 +259,51 @@
       "label": "Sabit Pencere (±5 Harf, Hafızasız)",
       "history": {
         "train_loss": [
-          0.17853,
-          0.10374,
-          0.08965,
-          0.08142,
-          0.07527,
-          0.07038,
-          0.0665,
-          0.0633,
-          0.0608,
-          0.05916
+          0.13564,
+          0.08183,
+          0.07181,
+          0.06587,
+          0.06146,
+          0.058,
+          0.05523,
+          0.05341
         ],
         "val_loss": [
-          0.10152,
-          0.08331,
-          0.07499,
-          0.06936,
-          0.06578,
-          0.06273,
-          0.06038,
-          0.05863,
-          0.05714,
-          0.05648
+          0.07486,
+          0.06292,
+          0.0561,
+          0.05276,
+          0.04955,
+          0.04732,
+          0.04543,
+          0.04472
         ],
-        "train_seconds": 73.32,
+        "train_seconds": 164.04,
         "params": 86753
       },
       "metrics": {
-        "candidate_char_acc": 97.93,
-        "candidate_char_f1": 97.21,
-        "candidate_word_acc": 95.8,
-        "oov_word_acc": 84.95,
-        "oov_word_count": 8187,
-        "macro_twin_acc": 73.6,
-        "right_context_duel_acc": 53.57,
-        "right_context_duel_hits": "15/28",
-        "infer_ms_per_sentence": 0.118,
+        "candidate_char_acc": 98.28,
+        "candidate_char_f1": 97.68,
+        "candidate_word_acc": 96.54,
+        "oov_word_acc": 84.17,
+        "oov_word_count": 6192,
+        "macro_twin_acc": 73.94,
+        "right_context_duel_acc": 60.71,
+        "right_context_duel_hits": "17/28",
+        "infer_ms_per_sentence": 0.115,
         "twin_family_scores": {
-          "oldu": 75.16,
-          "aci": 62.5,
-          "gol": 87.58,
-          "koy": 89.34,
-          "on": 78.7,
-          "uc": 76.61,
-          "dus": 84.78,
-          "tas": 56.57,
-          "yas": 81.67,
-          "bas": 86.75,
-          "kas": 57.14,
-          "isin": 53.63,
-          "sik": 89.91,
-          "sac": 50.0
+          "oldu": 69.41,
+          "aci": 50.0,
+          "gol": 86.46,
+          "koy": 87.93,
+          "on": 85.34,
+          "uc": 72.05,
+          "dus": 75.39,
+          "yas": 73.08,
+          "bas": 75.22,
+          "kas": 50.0,
+          "don": 75.0,
+          "sik": 87.42
         },
         "duel_details": [
           {
@@ -329,9 +326,9 @@
           },
           {
             "target": "oldu",
-            "predicted": "oldü",
-            "correct": false,
-            "sentence": "İki hafta oldü hala başvurudan haber gelmedi."
+            "predicted": "oldu",
+            "correct": true,
+            "sentence": "İki hafta oldu hala başvurudan haber gelmedi."
           },
           {
             "target": "duş",
@@ -349,13 +346,13 @@
             "target": "tas",
             "predicted": "taş",
             "correct": false,
-            "sentence": "Bir taş sıcak mercimek çorbası içip ışindim."
+            "sentence": "Bir taş sıcak mercimek çorbası içip ısındim."
           },
           {
             "target": "taş",
             "predicted": "taş",
             "correct": true,
-            "sentence": "Bir taş atıp terk edilmiş binanın camıni kırdı."
+            "sentence": "Bir taş atıp terk edilmiş binanın camını kırdı."
           },
           {
             "target": "işin",
@@ -407,9 +404,9 @@
           },
           {
             "target": "ön",
-            "predicted": "on",
-            "correct": false,
-            "sentence": "On sırada oturan öğrenciler tahtayı çok net gördü."
+            "predicted": "ön",
+            "correct": true,
+            "sentence": "Ön sırada oturan öğrenciler tahtayı çok net gördü."
           },
           {
             "target": "on",
@@ -427,19 +424,19 @@
             "target": "uç",
             "predicted": "üç",
             "correct": false,
-            "sentence": "Üç kısmına sivri bir metal parça takılmışti."
+            "sentence": "Üç kısmına sivri bir metal parça takılmıştı."
           },
           {
             "target": "şık",
-            "predicted": "şık",
-            "correct": true,
-            "sentence": "Şık giyinmeyi seven çok zarif bir davetliydi."
+            "predicted": "sık",
+            "correct": false,
+            "sentence": "Sık giyinmeyi seven çok zarif bir davetliydi."
           },
           {
             "target": "sık",
-            "predicted": "şık",
-            "correct": false,
-            "sentence": "Şık tekrarlanan bağlantı hataları sistemi yavaşlattı."
+            "predicted": "sık",
+            "correct": true,
+            "sentence": "Sık tekrarlanan bağlantı hataları sistemi yavaşlattı."
           },
           {
             "target": "yas",
@@ -463,7 +460,7 @@
             "target": "kor",
             "predicted": "kör",
             "correct": false,
-            "sentence": "Sönen atesteki kör parçaları karanlıkta parlıyordu."
+            "sentence": "Sönen ateşteki kör parçaları karanlıkta parlıyordu."
           },
           {
             "target": "saç",
@@ -484,57 +481,51 @@
       "label": "Tek Yönlü LSTM (Soldan Sağa)",
       "history": {
         "train_loss": [
-          0.26249,
-          0.1824,
-          0.16638,
-          0.15592,
-          0.14752,
-          0.14015,
-          0.1334,
-          0.12705,
-          0.12196,
-          0.11813
+          0.2158,
+          0.15953,
+          0.14753,
+          0.14001,
+          0.13389,
+          0.12867,
+          0.12439,
+          0.12132
         ],
         "val_loss": [
-          0.19196,
-          0.17353,
-          0.16467,
-          0.15845,
-          0.15528,
-          0.15364,
-          0.15239,
-          0.1526,
-          0.15375,
-          0.15613
+          0.16403,
+          0.14873,
+          0.14303,
+          0.13888,
+          0.13619,
+          0.13373,
+          0.13246,
+          0.13251
         ],
-        "train_seconds": 200.19,
+        "train_seconds": 444.44,
         "params": 859521
       },
       "metrics": {
-        "candidate_char_acc": 93.71,
-        "candidate_char_f1": 91.42,
-        "candidate_word_acc": 86.66,
-        "oov_word_acc": 78.99,
-        "oov_word_count": 8187,
-        "macro_twin_acc": 61.11,
+        "candidate_char_acc": 94.42,
+        "candidate_char_f1": 92.43,
+        "candidate_word_acc": 88.06,
+        "oov_word_acc": 78.92,
+        "oov_word_count": 6192,
+        "macro_twin_acc": 66.28,
         "right_context_duel_acc": 50.0,
         "right_context_duel_hits": "14/28",
-        "infer_ms_per_sentence": 0.155,
+        "infer_ms_per_sentence": 0.159,
         "twin_family_scores": {
-          "oldu": 73.42,
-          "aci": 55.19,
-          "gol": 88.98,
-          "koy": 69.17,
-          "on": 57.26,
-          "uc": 53.41,
-          "dus": 64.74,
-          "tas": 54.87,
-          "yas": 59.59,
-          "bas": 79.51,
-          "kas": 57.14,
-          "isin": 36.42,
-          "sik": 50.7,
-          "sac": 55.14
+          "oldu": 69.75,
+          "aci": 75.91,
+          "gol": 91.67,
+          "koy": 72.93,
+          "on": 68.13,
+          "uc": 57.36,
+          "dus": 53.56,
+          "yas": 49.62,
+          "bas": 68.2,
+          "kas": 50.0,
+          "don": 85.65,
+          "sik": 52.55
         },
         "duel_details": [
           {
@@ -547,13 +538,13 @@
             "target": "açı",
             "predicted": "acı",
             "correct": false,
-            "sentence": "Acı doksan derece olarak çetvelle olçüldü."
+            "sentence": "Acı doksan derece ölarak çetvelle olçüldü."
           },
           {
             "target": "öldü",
-            "predicted": "öldü",
-            "correct": true,
-            "sentence": "İki kışi öldü ama doktorlar diğer yaralıları kurtardı."
+            "predicted": "oldü",
+            "correct": false,
+            "sentence": "İki kışi oldü ama doktorlar diğer yaralıları kurtardı."
           },
           {
             "target": "oldu",
@@ -577,7 +568,7 @@
             "target": "tas",
             "predicted": "taş",
             "correct": false,
-            "sentence": "Bir taş sıcak mercimek çorbası içip isındım."
+            "sentence": "Bir taş sıcak mercimek çorbası içip işındım."
           },
           {
             "target": "taş",
@@ -619,7 +610,7 @@
             "target": "koy",
             "predicted": "koy",
             "correct": true,
-            "sentence": "Koy bardağı mütfak masasının üstüne lütfen."
+            "sentence": "Koy bardağı mutfak masasının üstüne lütfen."
           },
           {
             "target": "kuş",
@@ -637,7 +628,7 @@
             "target": "ön",
             "predicted": "on",
             "correct": false,
-            "sentence": "On sırada oturan oğrenciler tahtayı çok net gördü."
+            "sentence": "On sırada oturan oğrenciler tahtayı çök net gördü."
           },
           {
             "target": "on",
@@ -649,13 +640,13 @@
             "target": "üç",
             "predicted": "uç",
             "correct": false,
-            "sentence": "Uç kişi yarışmadan tam puan alarak birinci seçildi."
+            "sentence": "Uç kışi yarışmadan tam puan alarak birinci seçildi."
           },
           {
             "target": "uç",
             "predicted": "uç",
             "correct": true,
-            "sentence": "Uç kişmına sıvri bir metal parça takılmıştı."
+            "sentence": "Uç kışmına sıvri bir metal parça takılmıştı."
           },
           {
             "target": "şık",
@@ -667,7 +658,7 @@
             "target": "sık",
             "predicted": "sik",
             "correct": false,
-            "sentence": "Sik tekrarlanan bağlantı hataları sıştemi yavaşlattı."
+            "sentence": "Sik tekrarlanan bağlantı hataları sıstemi yavaşlattı."
           },
           {
             "target": "yas",
@@ -685,13 +676,13 @@
             "target": "kör",
             "predicted": "kör",
             "correct": true,
-            "sentence": "İki gozü kör olmuş yaşlı adama komşuları yardım etti."
+            "sentence": "İki gözü kör olmuş yaşlı adama komşuları yardım etti."
           },
           {
             "target": "kor",
-            "predicted": "kör",
-            "correct": false,
-            "sentence": "Sonen ateşteki kör parçaları karanlıkta parlıyordu."
+            "predicted": "kor",
+            "correct": true,
+            "sentence": "Sonen ateşteki kor parçaları karanlıkta parlıyordu."
           },
           {
             "target": "saç",
@@ -703,7 +694,7 @@
             "target": "sac",
             "predicted": "saç",
             "correct": false,
-            "sentence": "İnce demir saç üzerinde odun ateşinde gözleme pişirdik."
+            "sentence": "İnce demir saç uzerinde odun ateşinde gözleme pişirdik."
           }
         ]
       }
@@ -712,57 +703,51 @@
       "label": "Çift Yönlü Bi-LSTM (Noktala)",
       "history": {
         "train_loss": [
-          0.13301,
-          0.03433,
-          0.02271,
-          0.01613,
-          0.01235,
-          0.00876,
-          0.00597,
-          0.00389,
-          0.00265,
-          0.00191
+          0.08444,
+          0.02145,
+          0.01545,
+          0.012,
+          0.00941,
+          0.00714,
+          0.00527,
+          0.00407
         ],
         "val_loss": [
-          0.04508,
-          0.02829,
-          0.02389,
-          0.02324,
-          0.02208,
-          0.02378,
-          0.02479,
-          0.02546,
-          0.02665,
-          0.02766
+          0.02432,
+          0.01728,
+          0.01486,
+          0.01389,
+          0.01305,
+          0.01298,
+          0.01335,
+          0.01362
         ],
-        "train_seconds": 410.21,
+        "train_seconds": 989.47,
         "params": 2240129
       },
       "metrics": {
-        "candidate_char_acc": 99.39,
-        "candidate_char_f1": 99.18,
-        "candidate_word_acc": 98.81,
-        "oov_word_acc": 94.06,
-        "oov_word_count": 8187,
-        "macro_twin_acc": 82.86,
+        "candidate_char_acc": 99.64,
+        "candidate_char_f1": 99.52,
+        "candidate_word_acc": 99.33,
+        "oov_word_acc": 94.04,
+        "oov_word_count": 6192,
+        "macro_twin_acc": 91.12,
         "right_context_duel_acc": 75.0,
         "right_context_duel_hits": "21/28",
-        "infer_ms_per_sentence": 0.245,
+        "infer_ms_per_sentence": 0.25,
         "twin_family_scores": {
-          "oldu": 90.65,
-          "aci": 56.25,
-          "gol": 91.82,
-          "koy": 91.71,
-          "on": 87.36,
-          "uc": 86.64,
-          "dus": 92.47,
-          "tas": 92.29,
-          "yas": 84.59,
-          "bas": 94.44,
-          "kas": 70.0,
-          "isin": 79.17,
-          "sik": 93.28,
-          "sac": 49.33
+          "oldu": 91.77,
+          "aci": 83.33,
+          "gol": 96.31,
+          "koy": 93.0,
+          "on": 96.53,
+          "uc": 89.42,
+          "dus": 91.8,
+          "yas": 80.77,
+          "bas": 92.82,
+          "kas": 88.39,
+          "don": 92.82,
+          "sik": 96.54
         },
         "duel_details": [
           {
@@ -919,7 +904,7 @@
             "target": "kor",
             "predicted": "kör",
             "correct": false,
-            "sentence": "Sonen ateşteki kör parçaları karanlıkta parlıyordu."
+            "sentence": "Sönen ateşteki kör parçaları karanlıkta parlıyordu."
           },
           {
             "target": "saç",

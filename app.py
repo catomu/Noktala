@@ -116,7 +116,7 @@ with tab_app:
         b1, b2, b3 = st.columns([2, 1.4, 3])
         b1.button("Düzelt", type="primary", use_container_width=True)
         b2.button("Temizle", on_click=_set_text, args=("",), use_container_width=True)
-        preserve_tr = b3.checkbox("Yazılmış Türkçe harfleri koru", value=True)
+        preserve_tr = b3.checkbox("Yazılmış Türkçe harfleri koru", value=False)
 
     active_text = user_text.strip()
     bi_out, bi_probs = ("", [])

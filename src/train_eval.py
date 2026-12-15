@@ -192,7 +192,7 @@ def evaluate_all_slices(predictor, test_sentences: list[str], train_vocab: set[s
     }
 
 
-def run_training_pipeline(epochs: int = 10, target_size: int = 120_000):
+def run_training_pipeline(epochs: int = 8, target_size: int = 320_000):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -200,7 +200,14 @@ def run_training_pipeline(epochs: int = 10, target_size: int = 120_000):
     print(f"Aktif Cihaz: {device} ({dev_name})", flush=True)
 
     splits = build_or_load_splits("data", target_size=target_size)
+    st = splits.get("stats", {})
     tr_s, va_s, te_s = splits["train"], splits["val"], splits["test"]
+    print(
+        f"Temiz Havuz: {st.get('pool_clean_sentences', 0):,} cümle ({st.get('pool_clean_words', 0):,} kelime) | "
+        f"Seçilen: {len(tr_s) + len(va_s) + len(te_s):,} ({st.get('selected_words', 0):,} kelime) | "
+        f"Kullanılmayan Yedek: {st.get('unused_clean_sentences', 0):,} cümle ({st.get('unused_clean_words', 0):,} kelime)",
+        flush=True,
+    )
     models_dir = Path("models")
     models_dir.mkdir(exist_ok=True)
     train_vocab = extract_ascii_vocab(tr_s)
@@ -210,7 +217,7 @@ def run_training_pipeline(epochs: int = 10, target_size: int = 120_000):
     dict_sec = round(time.perf_counter() - t0, 2)
     (models_dir / "dictionary.json").write_text(json.dumps(dict_m.word_map, ensure_ascii=False), encoding="utf-8")
 
-    tr_loader, va_loader = make_loader(tr_s, 256, True), make_loader(va_s, 256, False)
+    tr_loader, va_loader = make_loader(tr_s, 384, True), make_loader(va_s, 384, False)
     specs = [
         ("fixed_window", "Sabit Pencere (±5 Harf, Hafızasız)", FixedWindowModel()),
         ("uni_lstm", "Tek Yönlü LSTM (Soldan Sağa)", CharLSTMModel(bidirectional=False)),

@@ -22,16 +22,16 @@
 
 ---
 
-## 📊 Deneysel Özet Karne (10.800 Gerçek Test Cümlesi)
+## 📊 Deneysel Özet Karne (15.000 Gerçek Test Cümlesi — 320k Derlem)
 
-Kayıp ve başarı metrikleri, değişmeyen sabit harflerin yarattığı sahte doğruluk şişmesini önlemek için **yalnızca aday harfler (`{c, g, i, o, s, u}`)** üzerinde ölçülmüştür:
+Kayıp ve başarı metrikleri, değişmeyen sabit harflerin yarattığı sahte doğruluk şişmesini önlemek için **yalnızca aday harfler (`{c, g, i, o, s, u}`)** üzerinde ölçülmüştür *(toplam 1.420.554 temiz cümlelik havuzdan 320.000 cümle seçilmiş: 290.000 Eğitim / 15.000 Doğrulama / 15.000 Test)*:
 
 | Model | Aday Harf (%) | Aday Harf F1 (%) | OOV Yeni/Eklemeli Kelime (%) | Doğal İkiz Kelimeler Dengeli (%) | Sağ-Bağlam Düellosu |
 |---|---:|---:|---:|---:|---:|
-| 1. Sözlük (Kelime Ezberi) | 96,01 | 94,41 | 45,99 | 50,00 | 14/28 (%50,0) |
-| 2. Tek Yönlü LSTM | 93,71 | 91,42 | 78,99 | 61,11 | 14/28 (%50,0) |
-| 3. Sabit Pencere (`±5` Harf) | 97,93 | 97,21 | 84,95 | 73,60 | 15/28 (%53,6) |
-| **4. Çift Yönlü Bi-LSTM (Noktala)** | **99,39** | **99,18** | **94,06** | **82,86** | **21/28 (%75,0)** |
+| 1. Sözlük (Kelime Ezberi) | 97,52 | 96,59 | 47,25 | 50,00 | 14/28 (%50,0) |
+| 2. Tek Yönlü LSTM | 94,42 | 92,43 | 78,92 | 66,28 | 14/28 (%50,0) |
+| 3. Sabit Pencere (`±5` Harf) | 98,28 | 97,68 | 84,17 | 73,94 | 17/28 (%60,7) |
+| **4. Çift Yönlü Bi-LSTM (Noktala)** | **99,64** | **99,52** | **94,04** | **91,12** | **21/28 (%75,0)** |
 
 ---
 

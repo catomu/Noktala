@@ -81,7 +81,7 @@ class CharLSTMModel(nn.Module):
         embed_dim: int = 64,
         hidden_dim: int = 256,
         num_layers: int = 2,
-        dropout: float = 0.2,
+        dropout: float = 0.25,
         bidirectional: bool = True,
     ):
         super().__init__()
