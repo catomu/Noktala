@@ -43,6 +43,7 @@ sympy==1.13.1
 toml==0.10.2
 tomli==2.5.0
 torch==2.6.0+cu124
+turkish-deasciifier @ git+https://github.com/emres/turkish-deasciifier.git@d43b3714776ab040e5f78238998c79aae983ae25
 typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0

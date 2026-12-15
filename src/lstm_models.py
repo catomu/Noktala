@@ -53,10 +53,33 @@ class DictionaryDeasciifier:
         return reconstruct_text(ascii_low, preds, is_upper, locked if preserve_existing else None), probs
 
 
-class FixedWindowModel(nn.Module):
-    """Hafızasız Sabit Yerel Pencere Modeli: Yalnızca ±5 komşu harfe bakar."""
+UNI_HIDDEN_DIM = 420  # 2 katmanlı Tek Yönlü LSTM (~2,23M parametre = Bi-LSTM ile eşit kapasite)
 
-    def __init__(self, vocab_size: int = len(CHAR2IDX), embed_dim: int = 48, hidden_dim: int = 128, radius: int = 5):
+
+class YuretDeasciifier:
+    """Prof. Dr. Deniz Yüret'in karar listesi tabanlı hazır Türkçe düzelticisi (dış referans)."""
+
+    def __init__(self):
+        from turkish.deasciifier import Deasciifier
+        self._cls = Deasciifier
+
+    def predict_probs(self, ascii_lower: str) -> list[float]:
+        converted = tr_lower(self._cls(ascii_lower).convert_to_turkish())
+        if len(converted) != len(ascii_lower):
+            return [0.0] * len(ascii_lower)
+        return [1.0 if ch in TR_TO_ASCII else 0.0 for ch in converted]
+
+    def predict_text(self, text: str, preserve_existing: bool = True):
+        ascii_low, _, is_upper, locked = prepare_sequence(text)
+        probs = self.predict_probs(ascii_low)
+        preds = [1 if p >= 0.5 else 0 for p in probs]
+        return reconstruct_text(ascii_low, preds, is_upper, locked if preserve_existing else None), probs
+
+
+class FixedWindowModel(nn.Module):
+    """Hafızasız Sabit Yerel Pencere Modeli: Yalnızca ±10 komşu harfe bakar."""
+
+    def __init__(self, vocab_size: int = len(CHAR2IDX), embed_dim: int = 48, hidden_dim: int = 128, radius: int = 10):
         super().__init__()
         self.embedding = nn.Embedding(vocab_size, embed_dim, padding_idx=0)
         self.conv = nn.Sequential(
@@ -103,6 +126,24 @@ class CharLSTMModel(nn.Module):
         return self.head(out).squeeze(-1)
 
 
+def _encode_chars(ascii_lower: str) -> list[int]:
+    """Satır sonu/sekme karakterlerini <UNK> yerine boşluk (space) olarak kodlar."""
+    space_id = CHAR2IDX[" "]
+    return [space_id if ch in "\n\r\t" else CHAR2IDX.get(ch, 1) for ch in ascii_lower]
+
+
+def apply_word_locks(original: str, corrected: str, locked_words: set[str]) -> str:
+    """Model tüm cümleyi okuduktan sonra kullanıcının seçtiği istisna kelimeleri orijinal halinde korur."""
+    if not locked_words or len(original) != len(corrected):
+        return corrected
+    ascii_low, _, _, _ = prepare_sequence(original)
+    out = list(corrected)
+    for s, e, _ in extract_word_spans(ascii_low):
+        if original[s:e] in locked_words:
+            out[s:e] = list(original[s:e])
+    return "".join(out)
+
+
 @torch.no_grad()
 def predict_with_model(model: nn.Module, text: str, device: torch.device, preserve_existing: bool = True):
     """Sinir ağı modeliyle metni düzeltir ve aday harf olasılıklarını döndürür."""
@@ -110,7 +151,7 @@ def predict_with_model(model: nn.Module, text: str, device: torch.device, preser
     ascii_low, _, is_upper, locked = prepare_sequence(text)
     if not ascii_low:
         return text, []
-    x = torch.tensor([[CHAR2IDX.get(ch, 1) for ch in ascii_low]], dtype=torch.long, device=device)
+    x = torch.tensor([_encode_chars(ascii_low)], dtype=torch.long, device=device)
     probs = torch.sigmoid(model(x))[0].cpu().tolist()
     clean_probs = [p if ch in CANDIDATE_CHARS else 0.0 for ch, p in zip(ascii_low, probs)]
     preds = [1 if p >= 0.5 else 0 for p in clean_probs]
@@ -130,7 +171,7 @@ def explain_word_occlusion(model: nn.Module, text: str, target_word_idx: int, de
     if not cand_idx:
         return []
 
-    base_ids = [CHAR2IDX.get(ch, 1) for ch in ascii_low]
+    base_ids = _encode_chars(ascii_low)
     base_probs = torch.sigmoid(model(torch.tensor([base_ids], dtype=torch.long, device=device)))[0].cpu().tolist()
     chosen = [1 if base_probs[i] >= 0.5 else 0 for i in cand_idx]
 

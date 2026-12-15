@@ -9,6 +9,9 @@ from src.lstm_models import (
     CharLSTMModel,
     DictionaryDeasciifier,
     FixedWindowModel,
+    UNI_HIDDEN_DIM,
+    YuretDeasciifier,
+    apply_word_locks,
     explain_word_occlusion,
     predict_with_model,
 )
@@ -47,9 +50,13 @@ def test_all_models_and_word_occlusion():
     d_out, d_probs = dict_model.predict_text(sample)
     assert len(d_out) == len(sample) and len(d_probs) == len(sample)
 
+    yuret_model = YuretDeasciifier()
+    y_out, y_probs = yuret_model.predict_text(sample)
+    assert len(y_out) == len(sample) and len(y_probs) == len(sample)
+
     for net in [
-        FixedWindowModel(),
-        CharLSTMModel(bidirectional=False),
+        FixedWindowModel(radius=10),
+        CharLSTMModel(hidden_dim=UNI_HIDDEN_DIM, bidirectional=False),
         CharLSTMModel(bidirectional=True),
     ]:
         out, probs = predict_with_model(net, sample, device)
@@ -60,6 +67,13 @@ def test_all_models_and_word_occlusion():
     impacts = explain_word_occlusion(bilstm, sample, target_word_idx=4, device=device)
     assert len(impacts) == 4
     assert all(item["impact"] >= 0.0 for item in impacts)
+
+
+def test_word_lock_and_multiline_newline():
+    orig = "töm eve geldi\nOgrencı cevap verdi"
+    fake_out = "tom eve geldi\nÖğrenci cevap verdi"
+    locked = apply_word_locks(orig, fake_out, {"töm"})
+    assert locked.startswith("töm eve geldi\nÖğrenci")
 
 
 def test_streamlit_app_renders_cleanly():

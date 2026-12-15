@@ -14,7 +14,7 @@ import torch
 import torch.nn as nn
 
 from src.data_loader import AMBIGUOUS_TWINS, build_or_load_splits, extract_ascii_vocab, make_loader
-from src.lstm_models import CharLSTMModel, DictionaryDeasciifier, FixedWindowModel, predict_with_model
+from src.lstm_models import CharLSTMModel, DictionaryDeasciifier, FixedWindowModel, UNI_HIDDEN_DIM, predict_with_model
 from src.text_utils import CANDIDATE_CHARS, CHAR2IDX, extract_word_spans, prepare_sequence, tr_lower
 
 # Sağ taraftaki kelimeden anlamı çözülen 14 ikiz çift (28 tanısal cümle — eğitime girmez)
@@ -219,8 +219,8 @@ def run_training_pipeline(epochs: int = 8, target_size: int = 320_000):
 
     tr_loader, va_loader = make_loader(tr_s, 384, True), make_loader(va_s, 384, False)
     specs = [
-        ("fixed_window", "Sabit Pencere (±5 Harf, Hafızasız)", FixedWindowModel()),
-        ("uni_lstm", "Tek Yönlü LSTM (Soldan Sağa)", CharLSTMModel(bidirectional=False)),
+        ("fixed_window", "Sabit Pencere (±10 Harf, Hafızasız)", FixedWindowModel(radius=10)),
+        ("uni_lstm", "Tek Yönlü LSTM (Eşit Kapasite, Soldan Sağa)", CharLSTMModel(hidden_dim=UNI_HIDDEN_DIM, bidirectional=False)),
         ("bi_lstm", "Çift Yönlü Bi-LSTM (Noktala)", CharLSTMModel(bidirectional=True)),
     ]
     report = {

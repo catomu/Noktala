@@ -54,21 +54,32 @@
   },
   "models": {
     "dictionary": {
-      "label": "Sözlük Yöntemi (Kelime Ezberi)",
+      "label": "1. Sözlük Yöntemi (Kelime Ezberi)",
       "history": {
         "train_seconds": 15.7,
         "params": 247496
       },
       "metrics": {
         "candidate_char_acc": 97.52,
+        "candidate_char_precision": 99.24,
+        "candidate_char_recall": 94.07,
         "candidate_char_f1": 96.59,
+        "confusion_matrix": {
+          "tp": 135071,
+          "fp": 1030,
+          "fn": 8514,
+          "tn": 240205
+        },
         "candidate_word_acc": 96.49,
+        "sentence_exact_acc": 68.61,
         "oov_word_acc": 47.25,
         "oov_word_count": 6192,
         "macro_twin_acc": 50.0,
+        "natural_early_twin_acc": 50.0,
+        "natural_early_twin_count": 314,
         "right_context_duel_acc": 50.0,
-        "right_context_duel_hits": "14/28",
-        "infer_ms_per_sentence": 0.015,
+        "right_context_duel_hits": "50/100",
+        "infer_ms_per_sentence": 0.019,
         "twin_family_scores": {
           "oldu": 50.0,
           "aci": 50.0,
@@ -85,124 +96,400 @@
         },
         "duel_details": [
           {
-            "target": "acı",
-            "predicted": "acı",
-            "correct": true,
-            "sentence": "Acı çekiyorum doktor bey, ağrım dinmiyor."
-          },
-          {
-            "target": "açı",
-            "predicted": "acı",
-            "correct": false,
-            "sentence": "Acı doksan derece olarak cetvelle ölçüldü."
-          },
-          {
             "target": "öldü",
             "predicted": "oldu",
             "correct": false,
-            "sentence": "İki kişi oldu ama doktorlar diğer yaralıları kurtardı."
+            "sentence": "İki kişi oldu ama sağlık ekipleri diğer yaralıları kurtardı."
           },
           {
             "target": "oldu",
             "predicted": "oldu",
             "correct": true,
-            "sentence": "İki hafta oldu hala basvurudan haber gelmedi."
+            "sentence": "İki hafta oldu ama basvurumuzdan hala bir haber gelmedi."
           },
           {
-            "target": "duş",
-            "predicted": "düş",
+            "target": "öldü",
+            "predicted": "oldu",
             "correct": false,
-            "sentence": "Sıcak bir düş alıp hemen yatağa uzandım."
+            "sentence": "Üç yolcu oldu, sürücü ise ağır yaralı olarak hastaneye kaldırıldı."
           },
           {
-            "target": "düş",
-            "predicted": "düş",
+            "target": "oldu",
+            "predicted": "oldu",
             "correct": true,
-            "sentence": "Korkunç bir düş görüp gece ter içinde uyandım."
+            "sentence": "Üç ay oldu, bu süre zarfında proje tamamen tamamlandı."
           },
           {
-            "target": "tas",
-            "predicted": "taş",
+            "target": "öldü",
+            "predicted": "oldu",
             "correct": false,
-            "sentence": "Bir taş sıcak mercimek çorbası içip isindim."
+            "sentence": "Yaşlı kadın oldu, cenazesi öğle namazının ardından defnedildi."
           },
           {
-            "target": "taş",
-            "predicted": "taş",
+            "target": "oldu",
+            "predicted": "oldu",
             "correct": true,
-            "sentence": "Bir taş atıp terk edilmiş binanın camını kırdı."
+            "sentence": "Yeni müdür oldu, yarın sabah görevine resmen başlayacak."
           },
           {
-            "target": "işin",
-            "predicted": "işin",
+            "target": "acı",
+            "predicted": "acı",
             "correct": true,
-            "sentence": "Bu işin içinden nasıl çıkacağız hiç bilmiyorum."
+            "sentence": "Acı çekiyorum doktor bey, ağrım sabahtan beri hiç dinmiyor."
           },
           {
-            "target": "ışın",
-            "predicted": "işin",
+            "target": "açı",
+            "predicted": "acı",
             "correct": false,
-            "sentence": "Bu işin mercekten kırılıp doğrudan ekrana yansıdı."
+            "sentence": "Acı doksan derece olarak iletki yardımıyla tam ölçüldü."
+          },
+          {
+            "target": "acı",
+            "predicted": "acı",
+            "correct": true,
+            "sentence": "Acı biber yediğim için ağzım birkaç dakika boyunca yandı."
+          },
+          {
+            "target": "açı",
+            "predicted": "acı",
+            "correct": false,
+            "sentence": "Acı ölçüsü kırk beş dereceyi geçtiğinde üçgen dar acılı kalır."
+          },
+          {
+            "target": "acı",
+            "predicted": "acı",
+            "correct": true,
+            "sentence": "Acı haberi alan yakınları hastane önünde gözyaşlarına boğuldu."
+          },
+          {
+            "target": "açı",
+            "predicted": "acı",
+            "correct": false,
+            "sentence": "Acı değerlerini matematik defterine cetvelle tek tek çizdik."
           },
           {
             "target": "göl",
             "predicted": "gol",
             "correct": false,
-            "sentence": "Gol kenarında sabah erkenden balık tutmaya gittik."
+            "sentence": "Gol kenarında sabahın erken saatlerinde balık tutmaya gittik."
           },
           {
             "target": "gol",
             "predicted": "gol",
             "correct": true,
-            "sentence": "Gol atınca tüm stadyum sevinçle ayağa kalktı."
+            "sentence": "Gol atınca tribündeki tüm taraftarlar sevinçle ayağa kalktı."
+          },
+          {
+            "target": "göl",
+            "predicted": "gol",
+            "correct": false,
+            "sentence": "Gol suları yaz sıcağında buharlaşarak birkaç metre çekildi."
+          },
+          {
+            "target": "gol",
+            "predicted": "gol",
+            "correct": true,
+            "sentence": "Gol sevinci yaşayan futbolcu formasını çıkarıp sarı kart gördü."
+          },
+          {
+            "target": "göl",
+            "predicted": "gol",
+            "correct": false,
+            "sentence": "Gol çevresinde kamp kuran gezginler akşam ateş yaktı."
+          },
+          {
+            "target": "gol",
+            "predicted": "gol",
+            "correct": true,
+            "sentence": "Gol krallığı yarısında forvet oyuncusu zirveye yerleşti."
           },
           {
             "target": "köy",
             "predicted": "köy",
             "correct": true,
-            "sentence": "Köy meydanında asırlık bir çınar ağacı vardı."
+            "sentence": "Köy meydanında asırlık bir çınar ağacı gölge veriyordu."
           },
           {
             "target": "koy",
             "predicted": "köy",
             "correct": false,
-            "sentence": "Köy bardağı mutfak masasının üstüne lütfen."
+            "sentence": "Köy bardağı mutfak masasının üstüne, sonra ellerini yıka."
           },
           {
-            "target": "kuş",
-            "predicted": "kuş",
+            "target": "köy",
+            "predicted": "köy",
             "correct": true,
-            "sentence": "Kuş sesleriyle ormanda huzurla uyandık."
+            "sentence": "Köy muhtarı kış gelmeden bozuk yolların onarilmasini istedi."
           },
           {
-            "target": "küs",
-            "predicted": "kuş",
+            "target": "koy",
+            "predicted": "köy",
             "correct": false,
-            "sentence": "Kuş olduğu için iki gündür benimle hiç konuşmuyor."
+            "sentence": "Köy anahtarları çekmecenin içine ki yarın sabah aramayalım."
+          },
+          {
+            "target": "köy",
+            "predicted": "köy",
+            "correct": true,
+            "sentence": "Köy okulundaki öğrenciler yeni kütüphaneye kavuştu."
+          },
+          {
+            "target": "koy",
+            "predicted": "köy",
+            "correct": false,
+            "sentence": "Köy çantanı koltuğun yanına ve biraz dinlen."
           },
           {
             "target": "ön",
             "predicted": "on",
             "correct": false,
-            "sentence": "On sırada oturan öğrenciler tahtayı çok net gördü."
+            "sentence": "On sırada oturan öğrenciler tahtadaki yazıları net gördü."
           },
           {
             "target": "on",
             "predicted": "on",
             "correct": true,
-            "sentence": "On dakika içinde sınav başlayacak, yerlerinize geçin."
+            "sentence": "On dakika içinde sınav başlayacak, yerlerinize oturun."
+          },
+          {
+            "target": "ön",
+            "predicted": "on",
+            "correct": false,
+            "sentence": "On kapı kilitli olduğu için bahçedeki arka kapıdan girdik."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On yıl boyunca aynı fabrikada mühendis olarak çalıştı."
+          },
+          {
+            "target": "ön",
+            "predicted": "on",
+            "correct": false,
+            "sentence": "On tekerlek patlayınca sürücü aracı emniyet şeridine çekti."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On lira bozuk paran varsa otobüs ücretini ödeyebilir miyim?"
           },
           {
             "target": "üç",
             "predicted": "üç",
             "correct": true,
-            "sentence": "Üç kişi yarışmadan tam puan alarak birinci seçildi."
+            "sentence": "Üç kişi yarışmadan tam puan alarak birinciliği paylaştı."
           },
           {
             "target": "uç",
             "predicted": "üç",
             "correct": false,
-            "sentence": "Üç kısmına sivri bir metal parça takılmıştı."
+            "sentence": "Üç kısmına sivri bir demir parça kaynakla tutturulmustu."
+          },
+          {
+            "target": "üç",
+            "predicted": "üç",
+            "correct": true,
+            "sentence": "Üç gün boyunca aralıksız yağan kar yolları kapattı."
+          },
+          {
+            "target": "uç",
+            "predicted": "üç",
+            "correct": false,
+            "sentence": "Üç noktasından koptuğu için elektrik kablosu tamir edildi."
+          },
+          {
+            "target": "üç",
+            "predicted": "üç",
+            "correct": true,
+            "sentence": "Üç kardeş miras kalan eski evi birlikte yenilemeye karar verdi."
+          },
+          {
+            "target": "uç",
+            "predicted": "üç",
+            "correct": false,
+            "sentence": "Üç bölgesi aşınan kurşun kalemi kalemtıraşla yeniden açtım."
+          },
+          {
+            "target": "duş",
+            "predicted": "düş",
+            "correct": false,
+            "sentence": "Düş aldıktan sonra havluya sarinip hemen uyudum."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Düş gördüm gece, eski çocukluk evimizde koşuyordum."
+          },
+          {
+            "target": "duş",
+            "predicted": "düş",
+            "correct": false,
+            "sentence": "Sıcak bir düş alıp banyodan çıkınca kendime geldim."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Korkunç bir düş görüp ter içinde yataktan fırladım."
+          },
+          {
+            "target": "duş",
+            "predicted": "düş",
+            "correct": false,
+            "sentence": "Düş başlığı kireçlendiği için şu çok ince akıyordu."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Düş dünyasında yaşayan şair dizelerine hayallerini döktü."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Bir taş sıcak mercimek çorbası içip soğuktan kurtuldum."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Bir taş atıp terk edilmiş binanın pencere camını kırdı."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Taş içindeki soğuk ayranı yaz sıcağında bir nefeste içti."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Taş duvarların arasındaki eski sokakta yürüyüş yaptık."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Bir taş yoğurt ve ekmekle akşam yemeğini geçiştirdi."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Taş ocağından çıkarılan bloklar kamyonlara yüklendi."
+          },
+          {
+            "target": "yas",
+            "predicted": "yaş",
+            "correct": false,
+            "sentence": "Yaş ilan edilince tüm ülkede bayraklar yarıya indirildi."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş ilerledikçe insan olaylara daha sabırlı yaklaşıyor."
+          },
+          {
+            "target": "yas",
+            "predicted": "yaş",
+            "correct": false,
+            "sentence": "Yaş tutan aile taziye ziyaretlerini kabul ediyordu."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş sınırı nedeniyle on sekizden kucukler salona alınmadı."
+          },
+          {
+            "target": "yas",
+            "predicted": "yaş",
+            "correct": false,
+            "sentence": "Ulusal yaş nedeniyle konser ve festival etkinlikleri iptal edildi."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş çamaşırları balkondaki ipe mandallarla tek tek astı."
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş ağrısı yüzünden akşamki toplantıya katılamadım."
+          },
+          {
+            "target": "bas",
+            "predicted": "baş",
+            "correct": false,
+            "sentence": "Baş düğmeye ki asansör zemin kata hızlıca insin."
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş dönmesi yaşayan hastayı acil servise yatırdılar."
+          },
+          {
+            "target": "bas",
+            "predicted": "baş",
+            "correct": false,
+            "sentence": "Baş frene, önümüzdeki araç aniden durdu!"
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş rol oyuncusu ödül töreninde duygusal bir konuşma yaptı."
+          },
+          {
+            "target": "bas",
+            "predicted": "baş",
+            "correct": false,
+            "sentence": "Baş gitarın tok sesi konser salonunu dolduruyordu."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kas",
+            "correct": false,
+            "sentence": "Kas catip sınırlı bir bakışla odadan dışarı çıktı."
+          },
+          {
+            "target": "kas",
+            "predicted": "kas",
+            "correct": true,
+            "sentence": "Kas ağrıları ağır antrenmandan sonra iki gün sürdü."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kas",
+            "correct": false,
+            "sentence": "Kas göz işaretiyle arkadaşına sessiz olmasını söyledi."
+          },
+          {
+            "target": "kas",
+            "predicted": "kas",
+            "correct": true,
+            "sentence": "Kas kütlesini artırmak için düzenli protein ağırlıklı besleniyor."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kas",
+            "correct": false,
+            "sentence": "Kas arasındaki çizgi yılların yorgunluğunu gösteriyordu."
+          },
+          {
+            "target": "kas",
+            "predicted": "kas",
+            "correct": true,
+            "sentence": "Kas yırtılması teşhisi konulan sporcu üç hafta sahalardan uzak kalacak."
           },
           {
             "target": "şık",
@@ -214,217 +501,1305 @@
             "target": "sık",
             "predicted": "sık",
             "correct": true,
-            "sentence": "Sık tekrarlanan bağlantı hataları sistemi yavaşlattı."
+            "sentence": "Sık tekrarlanan bağlantı kopmalari yazılımı yavaşlattı."
           },
           {
-            "target": "yas",
-            "predicted": "yaş",
+            "target": "şık",
+            "predicted": "sık",
             "correct": false,
-            "sentence": "Yaş ilan edilince ülkedeki bayraklar yarıya indirildi."
+            "sentence": "Sık bir lokantada yıldönümlerini kutlamak için masa ayırttılar."
           },
           {
-            "target": "yaş",
-            "predicted": "yaş",
+            "target": "sık",
+            "predicted": "sık",
             "correct": true,
-            "sentence": "Yaş ilerledikçe insan olaylara daha sabırlı yaklaşıyor."
+            "sentence": "Sık ormanlık alanda yürüyüş yaparken patikayı kaybettik."
+          },
+          {
+            "target": "şık",
+            "predicted": "sık",
+            "correct": false,
+            "sentence": "Sık tasarımıyla yeni otomobil fuarin gözdesi oldu."
+          },
+          {
+            "target": "sık",
+            "predicted": "sık",
+            "correct": true,
+            "sentence": "Sık sık yağmur yağan bu bölgede şemsiyesiz gezilmez."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş sesleriyle ormanda sabah huzurla uyandık."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş olduğu için iki gündür benimle tek kelime konuşmuyor."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş sürüsü sonbahar gelince güneye doğru göç etmeye başladı."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş kalan iki arkadaş bayram sabahı nihayet barıştı."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş yuvasını rüzgardan korumak için dalın altına kurmuş."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş musun bana, neden mesajlarima hiç cevap vermiyorsun?"
           },
           {
             "target": "kör",
             "predicted": "kör",
             "correct": true,
-            "sentence": "İki gözü kör olmuş yaşlı adama komşuları yardım etti."
+            "sentence": "Kör olan yaşlı adama karşıdan karşıya geçerken yardım ettik."
           },
           {
             "target": "kor",
             "predicted": "kör",
             "correct": false,
-            "sentence": "Sönen atesteki kör parçaları karanlıkta parlıyordu."
+            "sentence": "Kör haline gelmiş kömürlerin üzerinde etleri pişirdik."
+          },
+          {
+            "target": "kör",
+            "predicted": "kör",
+            "correct": true,
+            "sentence": "İki gözü kör olmuş müzisyen piyanoyu ezbere çalıyordu."
+          },
+          {
+            "target": "kor",
+            "predicted": "kör",
+            "correct": false,
+            "sentence": "Sönen atesteki kör parçaları karanlıkta hala kızıl parlıyordu."
+          },
+          {
+            "target": "kör",
+            "predicted": "kör",
+            "correct": true,
+            "sentence": "Kör nokta uyarı sistemi şerit değiştirirken sürücüyü ikaz etti."
+          },
+          {
+            "target": "kor",
+            "predicted": "kör",
+            "correct": false,
+            "sentence": "Kör ateşe şu dökülünce etrafı yoğun bir duman kapladı."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don eve artık, hava iyice karardı ve yağmur başladı."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Don olayı gece yarışı meyve bahçelerindeki çiçekleri yaktı."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don sağa, yüz metre ileride eczaneyi hemen göreceksin."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Şiddetli don nedeniyle sabah araçların camları buz tutmuştu."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don geriye bak, arabanın farları hala açık kalmış."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Zirai don uyarısı üzerine çiftçiler seralari ısıtmaya başladı."
+          },
+          {
+            "target": "diş",
+            "predicted": "dış",
+            "correct": false,
+            "sentence": "Dış ağrısı gece boyunca uyutmadığı için doktora gittim."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış kapı açık kalınca içeri soğuk rüzgar doldu."
+          },
+          {
+            "target": "diş",
+            "predicted": "dış",
+            "correct": false,
+            "sentence": "Dış fırçasını her üç ayda bir yenilemek gerekir."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış ticaret hacmi bu yıl geçen seneye göre yükseldi."
+          },
+          {
+            "target": "diş",
+            "predicted": "dış",
+            "correct": false,
+            "sentence": "Dış hekimi dolgu işlemini on dakikada ağrısız tamamladı."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış cephe boyası yenilenince apartman bambaşka göründü."
+          },
+          {
+            "target": "işin",
+            "predicted": "işin",
+            "correct": true,
+            "sentence": "Bu işin içinden nasıl çıkacağız, kimsenin fikri yok."
+          },
+          {
+            "target": "ışın",
+            "predicted": "işin",
+            "correct": false,
+            "sentence": "Bu işin mercekten kırılıp doğrudan beyaz ekrana yansıdı."
           },
           {
             "target": "saç",
             "predicted": "saç",
             "correct": true,
-            "sentence": "Uzun sarı saç modelleri bu yaz oldukça popüler."
+            "sentence": "Saç kesimi için mahalledeki berbere randevu aldım."
           },
           {
             "target": "sac",
             "predicted": "saç",
             "correct": false,
-            "sentence": "İnce demir saç üzerinde odun ateşinde gözleme pişirdik."
+            "sentence": "Saç üzerinde odun ateşinde sıcak gözleme pişirdik."
           }
         ]
       }
     },
     "fixed_window": {
-      "label": "Sabit Pencere (±5 Harf, Hafızasız)",
+      "label": "2. Sabit Pencere (±10 Harf, Hafızasız)",
       "history": {
         "train_loss": [
-          0.13564,
-          0.08183,
-          0.07181,
-          0.06587,
-          0.06146,
-          0.058,
-          0.05523,
-          0.05341
+          0.13484,
+          0.07687,
+          0.06566,
+          0.05896,
+          0.0539,
+          0.04964,
+          0.04622,
+          0.04377
         ],
         "val_loss": [
-          0.07486,
-          0.06292,
-          0.0561,
-          0.05276,
-          0.04955,
-          0.04732,
-          0.04543,
-          0.04472
+          0.07037,
+          0.05557,
+          0.04875,
+          0.04565,
+          0.04171,
+          0.0393,
+          0.03748,
+          0.03629
         ],
-        "train_seconds": 164.04,
-        "params": 86753
+        "train_seconds": 175.88,
+        "params": 148193
       },
       "metrics": {
-        "candidate_char_acc": 98.28,
-        "candidate_char_f1": 97.68,
-        "candidate_word_acc": 96.54,
-        "oov_word_acc": 84.17,
+        "candidate_char_acc": 98.75,
+        "candidate_char_precision": 98.72,
+        "candidate_char_recall": 97.92,
+        "candidate_char_f1": 98.32,
+        "confusion_matrix": {
+          "tp": 140593,
+          "fp": 1816,
+          "fn": 2992,
+          "tn": 239419
+        },
+        "candidate_word_acc": 97.52,
+        "sentence_exact_acc": 77.83,
+        "oov_word_acc": 87.03,
         "oov_word_count": 6192,
-        "macro_twin_acc": 73.94,
-        "right_context_duel_acc": 60.71,
-        "right_context_duel_hits": "17/28",
-        "infer_ms_per_sentence": 0.115,
+        "macro_twin_acc": 75.95,
+        "natural_early_twin_acc": 74.84,
+        "natural_early_twin_count": 314,
+        "right_context_duel_acc": 63.0,
+        "right_context_duel_hits": "63/100",
+        "infer_ms_per_sentence": 0.153,
         "twin_family_scores": {
-          "oldu": 69.41,
-          "aci": 50.0,
-          "gol": 86.46,
-          "koy": 87.93,
-          "on": 85.34,
-          "uc": 72.05,
-          "dus": 75.39,
+          "oldu": 81.62,
+          "aci": 49.62,
+          "gol": 83.14,
+          "koy": 89.87,
+          "on": 89.85,
+          "uc": 74.08,
+          "dus": 78.02,
           "yas": 73.08,
-          "bas": 75.22,
-          "kas": 50.0,
+          "bas": 78.6,
+          "kas": 46.77,
           "don": 75.0,
-          "sik": 87.42
+          "sik": 91.7
         },
         "duel_details": [
-          {
-            "target": "acı",
-            "predicted": "acı",
-            "correct": true,
-            "sentence": "Acı çekiyorum doktor bey, ağrım dinmiyor."
-          },
-          {
-            "target": "açı",
-            "predicted": "acı",
-            "correct": false,
-            "sentence": "Acı doksan derece olarak cetvelle ölçüldü."
-          },
           {
             "target": "öldü",
             "predicted": "oldu",
             "correct": false,
-            "sentence": "İki kişi oldu ama doktorlar diğer yaralıları kurtardı."
+            "sentence": "İki kişi oldu ama sağlık ekipleri diğer yaralıları kurtardı."
           },
           {
             "target": "oldu",
             "predicted": "oldu",
             "correct": true,
-            "sentence": "İki hafta oldu hala başvurudan haber gelmedi."
+            "sentence": "İki hafta oldu ama başvurumuzdan hala bir haber gelmedi."
           },
           {
-            "target": "duş",
-            "predicted": "duş",
-            "correct": true,
-            "sentence": "Sıcak bir duş alıp hemen yatağa uzandım."
-          },
-          {
-            "target": "düş",
-            "predicted": "düş",
-            "correct": true,
-            "sentence": "Korkunç bir düş görüp gece ter içinde uyandım."
-          },
-          {
-            "target": "tas",
-            "predicted": "taş",
+            "target": "öldü",
+            "predicted": "oldu",
             "correct": false,
-            "sentence": "Bir taş sıcak mercimek çorbası içip ısındim."
+            "sentence": "Üç yolcu oldu, sürücü ise ağır yaralı olarak hastaneye kaldırıldı."
           },
           {
-            "target": "taş",
-            "predicted": "taş",
+            "target": "oldu",
+            "predicted": "oldu",
             "correct": true,
-            "sentence": "Bir taş atıp terk edilmiş binanın camını kırdı."
+            "sentence": "Üç ay oldu, bu süre zarfında proje tamamen tamamlandı."
           },
           {
-            "target": "işin",
-            "predicted": "işin",
-            "correct": true,
-            "sentence": "Bu işin içinden nasıl çıkacağız hiç bilmiyorum."
-          },
-          {
-            "target": "ışın",
-            "predicted": "işin",
+            "target": "öldü",
+            "predicted": "oldu",
             "correct": false,
-            "sentence": "Bu işin mercekten kırılıp doğrudan ekrana yansıdı."
+            "sentence": "Yaşlı kadın oldu, cenazesi öğle namazının ardından defnedildi."
+          },
+          {
+            "target": "oldu",
+            "predicted": "oldu",
+            "correct": true,
+            "sentence": "Yeni müdür oldu, yarın sabah görevine resmen başlayacak."
+          },
+          {
+            "target": "acı",
+            "predicted": "acı",
+            "correct": true,
+            "sentence": "Acı çekiyorum doktor bey, ağrım sabahtan beri hiç dinmiyor."
+          },
+          {
+            "target": "açı",
+            "predicted": "acı",
+            "correct": false,
+            "sentence": "Acı doksan derece olarak iletki yardımıyla tam ölçüldu."
+          },
+          {
+            "target": "acı",
+            "predicted": "acı",
+            "correct": true,
+            "sentence": "Acı biber yediğim için ağzım birkaç dakika boyunca yandı."
+          },
+          {
+            "target": "açı",
+            "predicted": "acı",
+            "correct": false,
+            "sentence": "Acı ölçüsü kırk beş dereceyi geçtiğinde üçgen dar acılı kalır."
+          },
+          {
+            "target": "acı",
+            "predicted": "acı",
+            "correct": true,
+            "sentence": "Acı haberi alan yakınları hastane önünde gözyaşlarına boğuldu."
+          },
+          {
+            "target": "açı",
+            "predicted": "acı",
+            "correct": false,
+            "sentence": "Acı değerlerini matematik defterine cetvelle tek tek çizdik."
           },
           {
             "target": "göl",
             "predicted": "göl",
             "correct": true,
-            "sentence": "Göl kenarında sabah erkenden balık tutmaya gittik."
+            "sentence": "Göl kenarında sabahın erken saatlerinde balık tutmaya gittik."
           },
           {
             "target": "gol",
             "predicted": "gol",
             "correct": true,
-            "sentence": "Gol atınca tüm stadyum sevinçle ayağa kalktı."
+            "sentence": "Gol atınca tribündeki tüm taraftarlar sevinçle ayağa kalktı."
+          },
+          {
+            "target": "göl",
+            "predicted": "göl",
+            "correct": true,
+            "sentence": "Göl suları yaz sıcağında buharlaşarak birkaç metre çekildi."
+          },
+          {
+            "target": "gol",
+            "predicted": "göl",
+            "correct": false,
+            "sentence": "Göl sevinci yaşayan futbolcu formasını çıkarıp sarı kart gördü."
+          },
+          {
+            "target": "göl",
+            "predicted": "göl",
+            "correct": true,
+            "sentence": "Göl çevresinde kamp kuran gezginler akşam ateş yaktı."
+          },
+          {
+            "target": "gol",
+            "predicted": "göl",
+            "correct": false,
+            "sentence": "Göl krallığı yarısında forvet oyuncusu zirveye yerleşti."
           },
           {
             "target": "köy",
             "predicted": "köy",
             "correct": true,
-            "sentence": "Köy meydanında asırlık bir çınar ağacı vardı."
+            "sentence": "Köy meydanında asırlık bir çınar ağacı gölge veriyordu."
           },
           {
             "target": "koy",
             "predicted": "köy",
             "correct": false,
-            "sentence": "Köy bardağı mutfak masasının üstüne lütfen."
+            "sentence": "Köy bardağı mutfak masasının üstüne, sonra ellerini yıka."
           },
           {
-            "target": "kuş",
-            "predicted": "kuş",
+            "target": "köy",
+            "predicted": "köy",
             "correct": true,
-            "sentence": "Kuş sesleriyle ormanda huzurla uyandık."
+            "sentence": "Köy muhtarı kış gelmeden bozuk yolların onarılmasını istedi."
           },
           {
-            "target": "küs",
-            "predicted": "kuş",
+            "target": "koy",
+            "predicted": "köy",
             "correct": false,
-            "sentence": "Kuş olduğu için iki gündür benimle hiç konuşmuyor."
+            "sentence": "Köy anahtarları çekmecenin içine ki yarın sabah aramayalım."
+          },
+          {
+            "target": "köy",
+            "predicted": "köy",
+            "correct": true,
+            "sentence": "Köy okulundaki öğrenciler yeni kütüphaneye kavuştu."
+          },
+          {
+            "target": "koy",
+            "predicted": "köy",
+            "correct": false,
+            "sentence": "Köy çantanı koltuğun yanına ve biraz dinlen."
           },
           {
             "target": "ön",
             "predicted": "ön",
             "correct": true,
-            "sentence": "Ön sırada oturan öğrenciler tahtayı çok net gördü."
+            "sentence": "Ön sırada oturan öğrenciler tahtadaki yazıları net gördü."
           },
           {
             "target": "on",
             "predicted": "on",
             "correct": true,
-            "sentence": "On dakika içinde sınav başlayacak, yerlerinize geçin."
+            "sentence": "On dakika içinde sınav başlayacak, yerlerinize oturun."
+          },
+          {
+            "target": "ön",
+            "predicted": "ön",
+            "correct": true,
+            "sentence": "Ön kapı kilitli olduğu için bahçedeki arka kapıdan girdik."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On yıl boyunca aynı fabrikada mühendis olarak çalıştı."
+          },
+          {
+            "target": "ön",
+            "predicted": "ön",
+            "correct": true,
+            "sentence": "Ön tekerlek patlayınca sürücü aracı emniyet şeridine çekti."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On lira bozuk paran varsa otobüs ücretini ödeyebilir miyim?"
           },
           {
             "target": "üç",
             "predicted": "üç",
             "correct": true,
-            "sentence": "Üç kişi yarışmadan tam puan alarak birinci seçildi."
+            "sentence": "Üç kişi yarışmadan tam puan alarak birinciliği paylaştı."
           },
           {
             "target": "uç",
             "predicted": "üç",
             "correct": false,
-            "sentence": "Üç kısmına sivri bir metal parça takılmıştı."
+            "sentence": "Üç kısmına sivri bir demir parça kaynakla tutturulmuştu."
+          },
+          {
+            "target": "üç",
+            "predicted": "üç",
+            "correct": true,
+            "sentence": "Üç gün boyunca aralıksız yağan kar yolları kapattı."
+          },
+          {
+            "target": "uç",
+            "predicted": "uç",
+            "correct": true,
+            "sentence": "Uç noktasından koptuğu için elektrik kablosu tamir edildi."
+          },
+          {
+            "target": "üç",
+            "predicted": "üç",
+            "correct": true,
+            "sentence": "Üç kardeş miras kalan eski evi birlikte yenilemeye karar verdi."
+          },
+          {
+            "target": "uç",
+            "predicted": "üç",
+            "correct": false,
+            "sentence": "Üç bölgesi aşınan kurşun kalemi kalemtirasla yeniden açtım."
+          },
+          {
+            "target": "duş",
+            "predicted": "duş",
+            "correct": true,
+            "sentence": "Duş aldıktan sonra havluya sarınıp hemen uyudum."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Düş gördüm gece, eski çocukluk evimizde koşuyordum."
+          },
+          {
+            "target": "duş",
+            "predicted": "duş",
+            "correct": true,
+            "sentence": "Sıcak bir duş alıp banyodan çıkınca kendime geldim."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Korkunç bir düş görüp ter içinde yataktan fırladım."
+          },
+          {
+            "target": "duş",
+            "predicted": "düş",
+            "correct": false,
+            "sentence": "Düş başlığı kireçlendiği için su çok ince akıyordu."
+          },
+          {
+            "target": "düş",
+            "predicted": "duş",
+            "correct": false,
+            "sentence": "Duş dünyasında yaşayan şair dizelerine hayallerini döktu."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Bir taş sıcak mercimek çorbası içip soğuktan kurtuldum."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Bir taş atıp terk edilmiş binanın pencere camıni kırdı."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Taş içindeki soğuk ayranı yaz sıcağında bir nefeste içti."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Taş duvarların arasındaki eski sokakta yürüyüş yaptık."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Bir taş yoğurt ve ekmekle akşam yemeğini geçiştirdi."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Taş ocağından çıkarılan bloklar kamyonlara yüklendi."
+          },
+          {
+            "target": "yas",
+            "predicted": "yaş",
+            "correct": false,
+            "sentence": "Yaş ilan edilince tüm ülkede bayraklar yarıya indirildi."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş ilerledikçe insan olaylara daha sabırlı yaklaşıyor."
+          },
+          {
+            "target": "yas",
+            "predicted": "yas",
+            "correct": true,
+            "sentence": "Yas tutan aile taziye ziyaretlerini kabul ediyordu."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş sınırı nedeniyle on sekizden küçükler salona alınmadı."
+          },
+          {
+            "target": "yas",
+            "predicted": "yaş",
+            "correct": false,
+            "sentence": "Ulusal yaş nedeniyle konser ve festival etkinlikleri iptal edildi."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş çamaşırları balkondaki ipe mandallarla tek tek astı."
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş ağrısı yüzünden akşamki toplantıya katılamadım."
+          },
+          {
+            "target": "bas",
+            "predicted": "baş",
+            "correct": false,
+            "sentence": "Baş düğmeye ki asansör zemin kata hızlıca insin."
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş dönmesi yaşayan hastayı acil servise yatırdılar."
+          },
+          {
+            "target": "bas",
+            "predicted": "baş",
+            "correct": false,
+            "sentence": "Baş frene, önümüzdeki araç aniden durdu!"
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş rol oyuncusu ödül töreninde duygusal bir konuşma yaptı."
+          },
+          {
+            "target": "bas",
+            "predicted": "bas",
+            "correct": true,
+            "sentence": "Bas gitarın tok sesi konser salonunu dolduruyordu."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kas",
+            "correct": false,
+            "sentence": "Kas çatıp sınırlı bir bakışla odadan dışarı çıktı."
+          },
+          {
+            "target": "kas",
+            "predicted": "kas",
+            "correct": true,
+            "sentence": "Kas ağrıları ağır antrenmandan sonra iki gün sürdü."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kas",
+            "correct": false,
+            "sentence": "Kas göz işaretiyle arkadaşına sessiz olmasını söyledi."
+          },
+          {
+            "target": "kas",
+            "predicted": "kas",
+            "correct": true,
+            "sentence": "Kas kütlesini artırmak için düzenli protein ağırlıklı besleniyor."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kas",
+            "correct": false,
+            "sentence": "Kas arasındaki çizgi yılların yorgunluğunu gösteriyordu."
+          },
+          {
+            "target": "kas",
+            "predicted": "kas",
+            "correct": true,
+            "sentence": "Kas yırtılması teşhisi konulan sporcu üç hafta sahalardan uzak kalacak."
+          },
+          {
+            "target": "şık",
+            "predicted": "şık",
+            "correct": true,
+            "sentence": "Şık giyinmeyi seven çok zarif bir davetliydi."
+          },
+          {
+            "target": "sık",
+            "predicted": "şık",
+            "correct": false,
+            "sentence": "Şık tekrarlanan bağlantı kopmaları yazılımı yavaşlattı."
+          },
+          {
+            "target": "şık",
+            "predicted": "şık",
+            "correct": true,
+            "sentence": "Şık bir lokantada yıldönümlerini kutlamak için masa ayırttılar."
+          },
+          {
+            "target": "sık",
+            "predicted": "sık",
+            "correct": true,
+            "sentence": "Sık ormanlık alanda yürüyüş yaparken patikayı kaybettik."
+          },
+          {
+            "target": "şık",
+            "predicted": "şık",
+            "correct": true,
+            "sentence": "Şık tasarımıyla yeni otomobil fuarın gözdesi oldu."
+          },
+          {
+            "target": "sık",
+            "predicted": "sık",
+            "correct": true,
+            "sentence": "Sık sık yağmur yağan bu bölgede şemsiyesiz gezilmez."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş sesleriyle ormanda sabah huzurla uyandık."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş olduğu için iki gündür benimle tek kelime konuşmuyor."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş sürüsü sonbahar gelince güneye doğru göç etmeye başladı."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş kalan iki arkadaş bayram sabahı nihayet barıştı."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş yuvasını rüzgardan korumak için dalın altına kurmuş."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş müsün bana, neden mesajlarıma hiç cevap vermiyorsun?"
+          },
+          {
+            "target": "kör",
+            "predicted": "kör",
+            "correct": true,
+            "sentence": "Kör olan yaşlı adama karşıdan karşıya geçerken yardım ettik."
+          },
+          {
+            "target": "kor",
+            "predicted": "kör",
+            "correct": false,
+            "sentence": "Kör haline gelmiş kömürlerin üzerinde etleri pişirdik."
+          },
+          {
+            "target": "kör",
+            "predicted": "kör",
+            "correct": true,
+            "sentence": "İki gözü kör olmuş müzisyen piyanoyu ezbere çalıyordu."
+          },
+          {
+            "target": "kor",
+            "predicted": "kör",
+            "correct": false,
+            "sentence": "Sonen ateşteki kör parçaları karanlıkta hala kızıl parlıyordu."
+          },
+          {
+            "target": "kör",
+            "predicted": "kör",
+            "correct": true,
+            "sentence": "Kör nokta uyarı sistemi şerit değiştirirken sürücüyu ikaz etti."
+          },
+          {
+            "target": "kor",
+            "predicted": "kör",
+            "correct": false,
+            "sentence": "Kör ateşe su dökülünce etrafı yoğun bir duman kapladı."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don eve artık, hava iyice karardı ve yağmur başladı."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Don olayı gece yarısı meyve bahçelerindeki çiçekleri yaktı."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don sağa, yüz metre ileride eczaneyi hemen göreceksin."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Şiddetli don nedeniyle sabah araçların camları buz tutmuştu."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don geriye bak, arabanın farları hala açık kalmış."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Zirai don uyarısı üzerine çiftçiler seraları ısıtmaya başladı."
+          },
+          {
+            "target": "diş",
+            "predicted": "diş",
+            "correct": true,
+            "sentence": "Diş ağrısı gece boyunca uyutmadığı için doktora gittim."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış kapı açık kalınca içeri soğuk rüzgar doldu."
+          },
+          {
+            "target": "diş",
+            "predicted": "diş",
+            "correct": true,
+            "sentence": "Diş fırçasını her üç ayda bir yenilemek gerekir."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış ticaret hacmi bu yıl geçen seneye göre yükseldi."
+          },
+          {
+            "target": "diş",
+            "predicted": "diş",
+            "correct": true,
+            "sentence": "Diş hekimi dolgu işlemini on dakikada ağrısız tamamladı."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış cephe boyası yenilenince apartman bambaşka göründü."
+          },
+          {
+            "target": "işin",
+            "predicted": "işin",
+            "correct": true,
+            "sentence": "Bu işin içinden nasıl çıkacağız, kimsenin fikri yok."
+          },
+          {
+            "target": "ışın",
+            "predicted": "işin",
+            "correct": false,
+            "sentence": "Bu işin mercekten kırılıp doğrudan beyaz ekrana yansıdı."
+          },
+          {
+            "target": "saç",
+            "predicted": "saç",
+            "correct": true,
+            "sentence": "Saç kesimi için mahalledeki berbere randevu aldım."
+          },
+          {
+            "target": "sac",
+            "predicted": "saç",
+            "correct": false,
+            "sentence": "Saç üzerinde odun ateşinde sıcak gözleme pişirdik."
+          }
+        ]
+      }
+    },
+    "yuret": {
+      "label": "3. Prof. Deniz Yüret (turkish-deasciifier)",
+      "history": {
+        "train_seconds": 0.0,
+        "params": 0
+      },
+      "metrics": {
+        "candidate_char_acc": 98.72,
+        "candidate_char_precision": 98.24,
+        "candidate_char_recall": 98.32,
+        "candidate_char_f1": 98.28,
+        "confusion_matrix": {
+          "tp": 141167,
+          "fp": 2524,
+          "fn": 2418,
+          "tn": 238711
+        },
+        "candidate_word_acc": 97.7,
+        "sentence_exact_acc": 79.11,
+        "oov_word_acc": 89.29,
+        "oov_word_count": 6192,
+        "macro_twin_acc": 60.82,
+        "natural_early_twin_acc": 52.89,
+        "natural_early_twin_count": 314,
+        "right_context_duel_acc": 51.0,
+        "right_context_duel_hits": "51/100",
+        "infer_ms_per_sentence": 0.508,
+        "twin_family_scores": {
+          "oldu": 66.63,
+          "aci": 61.11,
+          "gol": 50.66,
+          "koy": 51.19,
+          "on": 74.22,
+          "uc": 76.19,
+          "dus": 50.0,
+          "yas": 50.77,
+          "bas": 51.72,
+          "kas": 51.61,
+          "don": 93.75,
+          "sik": 52.02
+        },
+        "duel_details": [
+          {
+            "target": "öldü",
+            "predicted": "öldü",
+            "correct": true,
+            "sentence": "İki kişi öldü ama sağlık ekipleri diğer yaralıları kurtardı."
+          },
+          {
+            "target": "oldu",
+            "predicted": "oldu",
+            "correct": true,
+            "sentence": "İki hafta oldu ama başvurumuzdan hala bir haber gelmedi."
+          },
+          {
+            "target": "öldü",
+            "predicted": "oldu",
+            "correct": false,
+            "sentence": "Üç yolcu oldu, sürücü ise ağır yaralı olarak hastaneye kaldırıldı."
+          },
+          {
+            "target": "oldu",
+            "predicted": "oldu",
+            "correct": true,
+            "sentence": "Üç ay oldu, bu süre zarfında proje tamamen tamamlandı."
+          },
+          {
+            "target": "öldü",
+            "predicted": "oldu",
+            "correct": false,
+            "sentence": "Yaşlı kadın oldu, cenazesi öğle namazının ardından defnedildi."
+          },
+          {
+            "target": "oldu",
+            "predicted": "oldu",
+            "correct": true,
+            "sentence": "Yeni müdür oldu, yarın sabah görevine resmen başlayacak."
+          },
+          {
+            "target": "acı",
+            "predicted": "acı",
+            "correct": true,
+            "sentence": "Acı çekiyorum doktor bey, ağrım sabahtan beri hiç dinmiyor."
+          },
+          {
+            "target": "açı",
+            "predicted": "acı",
+            "correct": false,
+            "sentence": "Acı doksan derece olarak iletki yardımıyla tam ölçüldü."
+          },
+          {
+            "target": "acı",
+            "predicted": "acı",
+            "correct": true,
+            "sentence": "Acı biber yediğim için ağzım birkaç dakika boyunca yandı."
+          },
+          {
+            "target": "açı",
+            "predicted": "acı",
+            "correct": false,
+            "sentence": "Acı ölçüsü kırk beş dereceyi geçtiğinde üçgen dar acılı kalır."
+          },
+          {
+            "target": "acı",
+            "predicted": "acı",
+            "correct": true,
+            "sentence": "Acı haberi alan yakınları hastane önünde gözyaşlarına boğuldu."
+          },
+          {
+            "target": "açı",
+            "predicted": "acı",
+            "correct": false,
+            "sentence": "Acı değerlerini matematik defterine cetvelle tek tek çizdik."
+          },
+          {
+            "target": "göl",
+            "predicted": "gol",
+            "correct": false,
+            "sentence": "Gol kenarında sabahın erken saatlerinde balık tutmaya gittik."
+          },
+          {
+            "target": "gol",
+            "predicted": "gol",
+            "correct": true,
+            "sentence": "Gol atınca tribündeki tüm taraftarlar sevinçle ayağa kalktı."
+          },
+          {
+            "target": "göl",
+            "predicted": "gol",
+            "correct": false,
+            "sentence": "Gol suları yaz sıcağında buharlaşarak birkaç metre çekildi."
+          },
+          {
+            "target": "gol",
+            "predicted": "gol",
+            "correct": true,
+            "sentence": "Gol sevinci yaşayan futbolcu formasını çıkarıp sarı kart gördü."
+          },
+          {
+            "target": "göl",
+            "predicted": "gol",
+            "correct": false,
+            "sentence": "Gol çevresinde kamp kuran gezginler akşam ateş yaktı."
+          },
+          {
+            "target": "gol",
+            "predicted": "gol",
+            "correct": true,
+            "sentence": "Gol krallığı yarısında forvet oyuncusu zirveye yerleşti."
+          },
+          {
+            "target": "köy",
+            "predicted": "köy",
+            "correct": true,
+            "sentence": "Köy meydanında asırlık bir çınar ağacı gölge veriyordu."
+          },
+          {
+            "target": "koy",
+            "predicted": "köy",
+            "correct": false,
+            "sentence": "Köy bardağı mutfak masasının üstüne, sonra ellerini yıka."
+          },
+          {
+            "target": "köy",
+            "predicted": "köy",
+            "correct": true,
+            "sentence": "Köy muhtarı kış gelmeden bozuk yolların onarılmasını istedi."
+          },
+          {
+            "target": "koy",
+            "predicted": "köy",
+            "correct": false,
+            "sentence": "Köy anahtarları çekmecenin içine ki yarın sabah aramayalım."
+          },
+          {
+            "target": "köy",
+            "predicted": "köy",
+            "correct": true,
+            "sentence": "Köy okulundaki öğrenciler yeni kütüphaneye kavuştu."
+          },
+          {
+            "target": "koy",
+            "predicted": "köy",
+            "correct": false,
+            "sentence": "Köy çantanı koltuğun yanına ve biraz dinlen."
+          },
+          {
+            "target": "ön",
+            "predicted": "on",
+            "correct": false,
+            "sentence": "On sırada oturan öğrenciler tahtadaki yazıları net gördü."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On dakika içinde sınav başlayacak, yerlerinize oturun."
+          },
+          {
+            "target": "ön",
+            "predicted": "on",
+            "correct": false,
+            "sentence": "On kapı kilitli olduğu için bahçedeki arka kapıdan girdik."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On yıl boyunca aynı fabrikada mühendis olarak çalıştı."
+          },
+          {
+            "target": "ön",
+            "predicted": "on",
+            "correct": false,
+            "sentence": "On tekerlek patlayınca sürücü aracı emniyet şeridine çekti."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On lira bozuk paran varsa otobüs ücretini ödeyebilir miyim?"
+          },
+          {
+            "target": "üç",
+            "predicted": "üç",
+            "correct": true,
+            "sentence": "Üç kişi yarışmadan tam puan alarak birinciliği paylaştı."
+          },
+          {
+            "target": "uç",
+            "predicted": "üç",
+            "correct": false,
+            "sentence": "Üç kısmına sivri bir demir parça kaynakla tutturulmuştu."
+          },
+          {
+            "target": "üç",
+            "predicted": "üç",
+            "correct": true,
+            "sentence": "Üç gün boyunca aralıksız yağan kar yolları kapattı."
+          },
+          {
+            "target": "uç",
+            "predicted": "üç",
+            "correct": false,
+            "sentence": "Üç noktasından koptuğu için elektrik kablosu tamir edildi."
+          },
+          {
+            "target": "üç",
+            "predicted": "üç",
+            "correct": true,
+            "sentence": "Üç kardeş miras kalan eski evi birlikte yenilemeye karar verdi."
+          },
+          {
+            "target": "uç",
+            "predicted": "üç",
+            "correct": false,
+            "sentence": "Üç bölgesi aşinan kurşun kalemi kalemtirasla yeniden açtım."
+          },
+          {
+            "target": "duş",
+            "predicted": "düş",
+            "correct": false,
+            "sentence": "Düş aldıktan sonra havluya sarınıp hemen uyudum."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Düş gördüm gece, eski çocukluk evimizde koşuyordum."
+          },
+          {
+            "target": "duş",
+            "predicted": "düş",
+            "correct": false,
+            "sentence": "Sıcak bir düş alıp banyodan çıkınca kendime geldim."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Korkunç bir düş görüp ter içinde yataktan fırladım."
+          },
+          {
+            "target": "duş",
+            "predicted": "düş",
+            "correct": false,
+            "sentence": "Düş başlığı kireçlendiği için şu çok ince akıyordu."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Düş dünyasında yaşayan şair dizelerine hayallerini döktü."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Bir taş sıcak mercimek çorbası içip soğuktan kurtuldum."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Bir taş atıp terk edilmiş binanın pencere camini kırdı."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Taş ıcindeki soğuk ayranı yaz sıcağında bir nefeste içti."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Taş duvarların arasındaki eski sokakta yürüyüş yaptık."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Bir taş yoğurt ve ekmekle akşam yemeğini geçiştirdi."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Taş ocağından çıkarılan bloklar kamyonlara yüklendi."
+          },
+          {
+            "target": "yas",
+            "predicted": "yaş",
+            "correct": false,
+            "sentence": "Yaş ilan edilince tüm ülkede bayraklar yarıya indirildi."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş ilerledikçe insan olaylara daha sabırlı yaklaşıyor."
+          },
+          {
+            "target": "yas",
+            "predicted": "yaş",
+            "correct": false,
+            "sentence": "Yaş tutan aile taziye ziyaretlerini kabul ediyordu."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş sınırı nedeniyle on sekizden küçükler salona alınmadı."
+          },
+          {
+            "target": "yas",
+            "predicted": "yaş",
+            "correct": false,
+            "sentence": "Ulusal yaş nedeniyle konser ve festival etkinlikleri iptal edildi."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş çamaşırları balkondaki ipe mandallarla tek tek aştı."
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş ağrısı yüzünden akşamki toplantıya katılamadım."
+          },
+          {
+            "target": "bas",
+            "predicted": "baş",
+            "correct": false,
+            "sentence": "Baş düğmeye ki asansör zemin kata hızlıca insin."
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş dönmesi yaşayan hastayı acil servise yatırdılar."
+          },
+          {
+            "target": "bas",
+            "predicted": "baş",
+            "correct": false,
+            "sentence": "Baş frene, önümüzdeki araç anıden durdu!"
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş rol oyuncusu ödül töreninde duygusal bir konuşma yaptı."
+          },
+          {
+            "target": "bas",
+            "predicted": "baş",
+            "correct": false,
+            "sentence": "Baş gitarın tok sesi konser salonunu dolduruyordu."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kaş",
+            "correct": true,
+            "sentence": "Kaş çatıp sınırlı bir bakışla odadan dışarı çıktı."
+          },
+          {
+            "target": "kas",
+            "predicted": "kaş",
+            "correct": false,
+            "sentence": "Kaş ağrıları ağır antrenmandan sonra iki gün sürdü."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kaş",
+            "correct": true,
+            "sentence": "Kaş göz işaretiyle arkadaşına sessiz olmasını söyledi."
+          },
+          {
+            "target": "kas",
+            "predicted": "kaş",
+            "correct": false,
+            "sentence": "Kaş kütlesini artırmak için düzenli protein ağırlıklı besleniyor."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kaş",
+            "correct": true,
+            "sentence": "Kaş arasındaki çizgi yılların yorgunluğunu gösteriyordu."
+          },
+          {
+            "target": "kas",
+            "predicted": "kaş",
+            "correct": false,
+            "sentence": "Kaş yırtılması teşhisi konulan sporcu üç hafta sahalardan uzak kalacak."
           },
           {
             "target": "şık",
@@ -436,13 +1811,558 @@
             "target": "sık",
             "predicted": "sık",
             "correct": true,
-            "sentence": "Sık tekrarlanan bağlantı hataları sistemi yavaşlattı."
+            "sentence": "Sık tekrarlanan bağlantı kopmaları yazılımı yavaşlattı."
+          },
+          {
+            "target": "şık",
+            "predicted": "sık",
+            "correct": false,
+            "sentence": "Sık bir lokantada yıldönümlerini kutlamak için masa ayırttılar."
+          },
+          {
+            "target": "sık",
+            "predicted": "sık",
+            "correct": true,
+            "sentence": "Sık ormanlık alanda yürüyüş yaparken patikayı kaybettik."
+          },
+          {
+            "target": "şık",
+            "predicted": "sık",
+            "correct": false,
+            "sentence": "Sık tasarımıyla yeni otomobil fuarın gözdesi oldu."
+          },
+          {
+            "target": "sık",
+            "predicted": "sık",
+            "correct": true,
+            "sentence": "Sık sık yağmur yağan bu bölgede şemsiyesiz gezilmez."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş sesleriyle ormanda sabah huzurla uyandık."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş olduğu için iki gündür benimle tek kelime konuşmuyor."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş sürüsü sonbahar gelince güneye doğru göç etmeye başladı."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş kalan iki arkadaş bayram sabahı nihayet barıştı."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş yuvasını rüzgardan korumak için dalın altına kurmuş."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş musun bana, neden mesajlarıma hiç cevap vermiyorsun?"
+          },
+          {
+            "target": "kör",
+            "predicted": "kör",
+            "correct": true,
+            "sentence": "Kör olan yaşlı adama karşıdan karşıya geçerken yardım ettik."
+          },
+          {
+            "target": "kor",
+            "predicted": "kör",
+            "correct": false,
+            "sentence": "Kör haline gelmiş kömürlerin üzerinde etleri pişirdik."
+          },
+          {
+            "target": "kör",
+            "predicted": "kör",
+            "correct": true,
+            "sentence": "İki gözü kör olmuş müzisyen piyanoyu ezbere çalıyordu."
+          },
+          {
+            "target": "kor",
+            "predicted": "kör",
+            "correct": false,
+            "sentence": "Sönen ateşteki kör parçaları karanlıkta hala kızıl parlıyordu."
+          },
+          {
+            "target": "kör",
+            "predicted": "kör",
+            "correct": true,
+            "sentence": "Kör nokta uyarı sistemi şerit değiştirirken sürücüyü ikaz etti."
+          },
+          {
+            "target": "kor",
+            "predicted": "kör",
+            "correct": false,
+            "sentence": "Kör ateşe şu dökülünce etrafı yoğun bir duman kapladı."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don eve artık, hava iyice karardı ve yağmur başladı."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Don olayı gece yarısı meyve bahçelerindeki çiçekleri yaktı."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don sağa, yüz metre ileride eczaneyi hemen göreceksin."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Şiddetli don nedeniyle sabah araçların camları buz tutmuştu."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don geriye bak, arabanın farları hala açık kalmış."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Zirai don uyarısı üzerine çiftçiler seraları ısıtmaya başladı."
+          },
+          {
+            "target": "diş",
+            "predicted": "dış",
+            "correct": false,
+            "sentence": "Dış ağrısı gece boyunca uyutmadığı için doktora gittim."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış kapı açık kalınca içeri soğuk rüzgar doldu."
+          },
+          {
+            "target": "diş",
+            "predicted": "dış",
+            "correct": false,
+            "sentence": "Dış fırçasını her üç ayda bir yenilemek gerekir."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış ticaret hacmi bu yıl geçen seneye göre yükseldi."
+          },
+          {
+            "target": "diş",
+            "predicted": "dış",
+            "correct": false,
+            "sentence": "Dış hekimi dolgu işlemini ön dakikada ağrısız tamamladı."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış cephe boyası yenilenince apartman bambaşka göründü."
+          },
+          {
+            "target": "işin",
+            "predicted": "işin",
+            "correct": true,
+            "sentence": "Bu işin içinden nasıl çıkacağız, kimsenin fikri yok."
+          },
+          {
+            "target": "ışın",
+            "predicted": "işin",
+            "correct": false,
+            "sentence": "Bu işin mercekten kırılıp doğrudan beyaz ekrana yansıdı."
+          },
+          {
+            "target": "saç",
+            "predicted": "saç",
+            "correct": true,
+            "sentence": "Saç kesimi için mahalledeki berbere randevu aldım."
+          },
+          {
+            "target": "sac",
+            "predicted": "saç",
+            "correct": false,
+            "sentence": "Saç üzerinde ödün ateşinde sıcak gözleme pişirdik."
+          }
+        ]
+      }
+    },
+    "uni_lstm": {
+      "label": "4. Tek Yönlü LSTM (Eşit Kapasite, 2,23M)",
+      "history": {
+        "train_loss": [
+          0.21433,
+          0.15233,
+          0.13967,
+          0.13111,
+          0.12337,
+          0.11568,
+          0.10849,
+          0.10288
+        ],
+        "val_loss": [
+          0.15888,
+          0.14335,
+          0.13793,
+          0.13398,
+          0.13093,
+          0.12987,
+          0.12929,
+          0.13133
+        ],
+        "train_seconds": 622.2,
+        "params": 2234661
+      },
+      "metrics": {
+        "candidate_char_acc": 94.64,
+        "candidate_char_precision": 93.9,
+        "candidate_char_recall": 91.59,
+        "candidate_char_f1": 92.73,
+        "confusion_matrix": {
+          "tp": 131511,
+          "fp": 8543,
+          "fn": 12074,
+          "tn": 232692
+        },
+        "candidate_word_acc": 88.54,
+        "sentence_exact_acc": 32.05,
+        "oov_word_acc": 79.44,
+        "oov_word_count": 6192,
+        "macro_twin_acc": 67.51,
+        "natural_early_twin_acc": 56.68,
+        "natural_early_twin_count": 314,
+        "right_context_duel_acc": 48.0,
+        "right_context_duel_hits": "48/100",
+        "infer_ms_per_sentence": 0.236,
+        "twin_family_scores": {
+          "oldu": 75.04,
+          "aci": 77.65,
+          "gol": 90.53,
+          "koy": 73.57,
+          "on": 69.85,
+          "uc": 58.77,
+          "dus": 47.99,
+          "yas": 53.46,
+          "bas": 75.88,
+          "kas": 50.0,
+          "don": 82.87,
+          "sik": 54.48
+        },
+        "duel_details": [
+          {
+            "target": "öldü",
+            "predicted": "oldü",
+            "correct": false,
+            "sentence": "İki kışi oldü ama sağlık ekipleri diğer yaralıları kurtardı."
+          },
+          {
+            "target": "oldu",
+            "predicted": "öldü",
+            "correct": false,
+            "sentence": "İki hafta öldü ama başvurumuzdan hala bir haber gelmedi."
+          },
+          {
+            "target": "öldü",
+            "predicted": "öldü",
+            "correct": true,
+            "sentence": "Uç yolcu öldü, surücü ise ağır yaralı olarak hastaneye kaldırıldı."
+          },
+          {
+            "target": "oldu",
+            "predicted": "öldu",
+            "correct": false,
+            "sentence": "Uç ay öldu, bu süre zarfında proje tamamen tamamlandı."
+          },
+          {
+            "target": "öldü",
+            "predicted": "oldu",
+            "correct": false,
+            "sentence": "Yaşlı kadın oldu, çenazesi oğle namazının ardından defnedildi."
+          },
+          {
+            "target": "oldu",
+            "predicted": "oldu",
+            "correct": true,
+            "sentence": "Yeni müdür oldu, yarın sabah görevine resmen başlayacak."
+          },
+          {
+            "target": "acı",
+            "predicted": "açı",
+            "correct": false,
+            "sentence": "Açı çekiyorum doktor bey, ağrım sabahtan beri hiç dinmiyor."
+          },
+          {
+            "target": "açı",
+            "predicted": "açı",
+            "correct": true,
+            "sentence": "Açı doksan derece ölarak iletki yardımıyla tam olçüldü."
+          },
+          {
+            "target": "acı",
+            "predicted": "açı",
+            "correct": false,
+            "sentence": "Açı biber yediğim için ağzım birkaç dakika boyunca yandı."
+          },
+          {
+            "target": "açı",
+            "predicted": "açı",
+            "correct": true,
+            "sentence": "Açı ölçüsü kırk beş dereceyi geçtiğinde üçgen dar acılı kalır."
+          },
+          {
+            "target": "acı",
+            "predicted": "açı",
+            "correct": false,
+            "sentence": "Açı haberi alan yakınları hastane onunde gözyaşlarına boğuldu."
+          },
+          {
+            "target": "açı",
+            "predicted": "açı",
+            "correct": true,
+            "sentence": "Açı değerlerini matematik defterine çetvelle tek tek çızdik."
+          },
+          {
+            "target": "göl",
+            "predicted": "göl",
+            "correct": true,
+            "sentence": "Göl kenarında sabahın erken saatlerinde balık tutmaya gittik."
+          },
+          {
+            "target": "gol",
+            "predicted": "göl",
+            "correct": false,
+            "sentence": "Göl atınca tribündeki tüm taraftarlar sevinçle ayağa kalktı."
+          },
+          {
+            "target": "göl",
+            "predicted": "göl",
+            "correct": true,
+            "sentence": "Göl suları yaz sıcağında buharlaşarak birkaç metre çekildi."
+          },
+          {
+            "target": "gol",
+            "predicted": "göl",
+            "correct": false,
+            "sentence": "Göl sevinci yaşayan futbolcu formasını cikarıp sarı kart gördü."
+          },
+          {
+            "target": "göl",
+            "predicted": "göl",
+            "correct": true,
+            "sentence": "Göl çevresinde kamp kuran gezginler akşam ateş yaktı."
+          },
+          {
+            "target": "gol",
+            "predicted": "göl",
+            "correct": false,
+            "sentence": "Göl krallığı yarışında forvet oyuncusu zirveye yerleşti."
+          },
+          {
+            "target": "köy",
+            "predicted": "koy",
+            "correct": false,
+            "sentence": "Koy meydanında asırlık bir çınar ağacı gölge veriyordu."
+          },
+          {
+            "target": "koy",
+            "predicted": "koy",
+            "correct": true,
+            "sentence": "Koy bardağı mutfak masasının üstüne, sonra ellerini yıka."
+          },
+          {
+            "target": "köy",
+            "predicted": "koy",
+            "correct": false,
+            "sentence": "Koy muhtarı kış gelmeden bozuk yolların onarılmasını istedi."
+          },
+          {
+            "target": "koy",
+            "predicted": "koy",
+            "correct": true,
+            "sentence": "Koy anahtarları çekmecenin içine kı yarın sabah aramayalım."
+          },
+          {
+            "target": "köy",
+            "predicted": "koy",
+            "correct": false,
+            "sentence": "Koy okulundaki oğrenciler yeni kutüphaneye kavuştu."
+          },
+          {
+            "target": "koy",
+            "predicted": "koy",
+            "correct": true,
+            "sentence": "Koy cantanı koltuğun yanına ve biraz dinlen."
+          },
+          {
+            "target": "ön",
+            "predicted": "on",
+            "correct": false,
+            "sentence": "On sirada oturan oğrenciler tahtadaki yazıları net gördü."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On dakika içinde sınav başlayacak, yerlerinize oturun."
+          },
+          {
+            "target": "ön",
+            "predicted": "on",
+            "correct": false,
+            "sentence": "On kapı kilitli olduğu için bahçedeki arka kapıdan girdik."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On yıl boyunca aynı fabrikada mühendis olarak çalıştı."
+          },
+          {
+            "target": "ön",
+            "predicted": "on",
+            "correct": false,
+            "sentence": "On tekerlek patlayınca surücü araçı emniyet seridine çekti."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On lira bözuk paran varsa otobüs uçretini odeyebilir miyim?"
+          },
+          {
+            "target": "üç",
+            "predicted": "uç",
+            "correct": false,
+            "sentence": "Uç kışi yarışmadan tam puan alarak birinciliği paylaştı."
+          },
+          {
+            "target": "uç",
+            "predicted": "uç",
+            "correct": true,
+            "sentence": "Uç kışmına sivri bir demir parça kaynakla tutturulmuştu."
+          },
+          {
+            "target": "üç",
+            "predicted": "uç",
+            "correct": false,
+            "sentence": "Uç gün boyunca aralıksız yağan kar yolları kapattı."
+          },
+          {
+            "target": "uç",
+            "predicted": "uç",
+            "correct": true,
+            "sentence": "Uç noktasından koptuğu için elektrik kablosu tamir edildi."
+          },
+          {
+            "target": "üç",
+            "predicted": "uç",
+            "correct": false,
+            "sentence": "Uç kardeş miras kalan eski evi birlikte yenilemeye karar verdi."
+          },
+          {
+            "target": "uç",
+            "predicted": "uç",
+            "correct": true,
+            "sentence": "Uç bolgesi asınan kurşun kalemi kalemtıraşla yeniden açtım."
+          },
+          {
+            "target": "duş",
+            "predicted": "düş",
+            "correct": false,
+            "sentence": "Düş aldıktan sonra havluya sarınıp hemen uyudum."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Düş gördüm geçe, eski cocukluk evimizde koşuyordum."
+          },
+          {
+            "target": "duş",
+            "predicted": "duş",
+            "correct": true,
+            "sentence": "Sicak bir duş alıp banyodan çıkınca kendime geldim."
+          },
+          {
+            "target": "düş",
+            "predicted": "duş",
+            "correct": false,
+            "sentence": "Korkunç bir duş görüp ter içinde yataktan fırladım."
+          },
+          {
+            "target": "duş",
+            "predicted": "düş",
+            "correct": false,
+            "sentence": "Düş başlığı kıreçlendiği için su çok ince akıyordu."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Düş dünyasında yaşayan sair dizelerine hayallerini doktü."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Bir taş sıcak mercimek çorbası içip soğuktan kurtuldum."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Bir taş atıp terk edilmiş binanın pencere çamını kırdı."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Taş içindeki soğuk ayranı yaz sıcağında bir nefeste içti."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Taş duvarların arasındaki eski sokakta yürüyüş yaptık."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Bir taş yoğurt ve ekmekle aksam yemeğini geçiştirdi."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Taş ocağından çıkarılan bloklar kamyonlara yüklendi."
           },
           {
             "target": "yas",
             "predicted": "yaş",
             "correct": false,
-            "sentence": "Yaş ilan edilince ülkedeki bayraklar yarıya indirildi."
+            "sentence": "Yaş ilan edilince tüm ulkede bayraklar yarıya indirildi."
           },
           {
             "target": "yaş",
@@ -451,202 +2371,100 @@
             "sentence": "Yaş ilerledikçe insan olaylara daha sabırlı yaklaşıyor."
           },
           {
-            "target": "kör",
-            "predicted": "kör",
-            "correct": true,
-            "sentence": "İki gözü kör olmuş yaşlı adama komşuları yardım etti."
-          },
-          {
-            "target": "kor",
-            "predicted": "kör",
+            "target": "yas",
+            "predicted": "yaş",
             "correct": false,
-            "sentence": "Sönen ateşteki kör parçaları karanlıkta parlıyordu."
+            "sentence": "Yaş tutan aile tazıye ziyaretlerini kabul ediyordu."
           },
           {
-            "target": "saç",
-            "predicted": "saç",
+            "target": "yaş",
+            "predicted": "yaş",
             "correct": true,
-            "sentence": "Uzun sarı saç modelleri bu yaz oldukça popüler."
+            "sentence": "Yaş sınırı nedeniyle on sekizden kuçükler salona alınmadı."
           },
           {
-            "target": "sac",
-            "predicted": "saç",
-            "correct": false,
-            "sentence": "İnce demir saç üzerinde odun ateşinde gözleme pişirdik."
-          }
-        ]
-      }
-    },
-    "uni_lstm": {
-      "label": "Tek Yönlü LSTM (Soldan Sağa)",
-      "history": {
-        "train_loss": [
-          0.2158,
-          0.15953,
-          0.14753,
-          0.14001,
-          0.13389,
-          0.12867,
-          0.12439,
-          0.12132
-        ],
-        "val_loss": [
-          0.16403,
-          0.14873,
-          0.14303,
-          0.13888,
-          0.13619,
-          0.13373,
-          0.13246,
-          0.13251
-        ],
-        "train_seconds": 444.44,
-        "params": 859521
-      },
-      "metrics": {
-        "candidate_char_acc": 94.42,
-        "candidate_char_f1": 92.43,
-        "candidate_word_acc": 88.06,
-        "oov_word_acc": 78.92,
-        "oov_word_count": 6192,
-        "macro_twin_acc": 66.28,
-        "right_context_duel_acc": 50.0,
-        "right_context_duel_hits": "14/28",
-        "infer_ms_per_sentence": 0.159,
-        "twin_family_scores": {
-          "oldu": 69.75,
-          "aci": 75.91,
-          "gol": 91.67,
-          "koy": 72.93,
-          "on": 68.13,
-          "uc": 57.36,
-          "dus": 53.56,
-          "yas": 49.62,
-          "bas": 68.2,
-          "kas": 50.0,
-          "don": 85.65,
-          "sik": 52.55
-        },
-        "duel_details": [
-          {
-            "target": "acı",
-            "predicted": "acı",
+            "target": "yas",
+            "predicted": "yas",
             "correct": true,
-            "sentence": "Acı çekiyorum doktor bey, ağrım dinmiyor."
+            "sentence": "Ulusal yas nedeniyle konser ve festival etkinlikleri iptal edildi."
           },
           {
-            "target": "açı",
-            "predicted": "acı",
-            "correct": false,
-            "sentence": "Acı doksan derece ölarak çetvelle olçüldü."
-          },
-          {
-            "target": "öldü",
-            "predicted": "oldü",
-            "correct": false,
-            "sentence": "İki kışi oldü ama doktorlar diğer yaralıları kurtardı."
-          },
-          {
-            "target": "oldu",
-            "predicted": "öldü",
-            "correct": false,
-            "sentence": "İki hafta öldü hala başvurudan haber gelmedi."
-          },
-          {
-            "target": "duş",
-            "predicted": "duş",
+            "target": "yaş",
+            "predicted": "yaş",
             "correct": true,
-            "sentence": "Sicak bir duş alıp hemen yatağa uzandım."
+            "sentence": "Yaş çamaşırları balkondaki ipe mandallarla tek tek aştı."
           },
           {
-            "target": "düş",
-            "predicted": "düş",
+            "target": "baş",
+            "predicted": "baş",
             "correct": true,
-            "sentence": "Korkunç bir düş görüp geçe ter içinde uyandım."
+            "sentence": "Baş ağrısı yüzünden akşamki toplantıya katılamadım."
           },
           {
-            "target": "tas",
-            "predicted": "taş",
+            "target": "bas",
+            "predicted": "baş",
             "correct": false,
-            "sentence": "Bir taş sıcak mercimek çorbası içip işındım."
+            "sentence": "Baş düğmeye kı asansör zemin kata hizlıca inşin."
           },
           {
-            "target": "taş",
-            "predicted": "taş",
+            "target": "baş",
+            "predicted": "baş",
             "correct": true,
-            "sentence": "Bir taş atıp terk edilmiş binanın çamını kırdı."
+            "sentence": "Baş dönmesi yaşayan hastayı açıl servise yatırdılar."
           },
           {
-            "target": "işin",
-            "predicted": "işin",
-            "correct": true,
-            "sentence": "Bu işin içinden nasıl çıkacağız hiç bilmiyorum."
-          },
-          {
-            "target": "ışın",
-            "predicted": "işin",
+            "target": "bas",
+            "predicted": "baş",
             "correct": false,
-            "sentence": "Bu işin mercekten kırılıp doğrudan ekrana yansıdı."
+            "sentence": "Baş frene, onumüzdeki araç anıden durdu!"
           },
           {
-            "target": "göl",
-            "predicted": "göl",
+            "target": "baş",
+            "predicted": "baş",
             "correct": true,
-            "sentence": "Göl kenarında sabah erkenden balık tutmaya gittik."
+            "sentence": "Baş rol oyuncusu odül töreninde düygusal bir konuşma yaptı."
           },
           {
-            "target": "gol",
-            "predicted": "göl",
+            "target": "bas",
+            "predicted": "baş",
             "correct": false,
-            "sentence": "Göl atınca tüm stadyum sevinçle ayağa kalktı."
+            "sentence": "Baş gitarin tok sesi konser salonunu dolduruyordu."
           },
           {
-            "target": "köy",
-            "predicted": "koy",
+            "target": "kaş",
+            "predicted": "kas",
             "correct": false,
-            "sentence": "Koy meydanında asırlık bir çinar ağacı vardı."
+            "sentence": "Kas çatıp sinırlı bir bakışla odadan dışarı çıktı."
           },
           {
-            "target": "koy",
-            "predicted": "koy",
+            "target": "kas",
+            "predicted": "kas",
             "correct": true,
-            "sentence": "Koy bardağı mutfak masasının üstüne lütfen."
+            "sentence": "Kas ağrıları ağır antrenmandan sonra iki gün sürdü."
           },
           {
-            "target": "kuş",
-            "predicted": "kuş",
-            "correct": true,
-            "sentence": "Kuş sesleriyle ormanda huzurla uyandık."
-          },
-          {
-            "target": "küs",
-            "predicted": "kuş",
+            "target": "kaş",
+            "predicted": "kas",
             "correct": false,
-            "sentence": "Kuş olduğu için iki gündür benimle hiç konuşmuyor."
+            "sentence": "Kas göz işaretiyle arkadaşına sessiz olmasını söyledi."
           },
           {
-            "target": "ön",
-            "predicted": "on",
-            "correct": false,
-            "sentence": "On sırada oturan oğrenciler tahtayı çök net gördü."
-          },
-          {
-            "target": "on",
-            "predicted": "on",
+            "target": "kas",
+            "predicted": "kas",
             "correct": true,
-            "sentence": "On dakika içinde sınav başlayacak, yerlerinize geçin."
+            "sentence": "Kas kütlesini artırmak için düzenli protein ağırlıklı besleniyor."
           },
           {
-            "target": "üç",
-            "predicted": "uç",
+            "target": "kaş",
+            "predicted": "kas",
             "correct": false,
-            "sentence": "Uç kışi yarışmadan tam puan alarak birinci seçildi."
+            "sentence": "Kas arasındaki çizgi yılların yorgunluğunu gösteriyordu."
           },
           {
-            "target": "uç",
-            "predicted": "uç",
+            "target": "kas",
+            "predicted": "kas",
             "correct": true,
-            "sentence": "Uç kışmına sıvri bir metal parça takılmıştı."
+            "sentence": "Kas yırtılması teşhisi konulan sporcu uç hafta sahalardan uzak kalacak."
           },
           {
             "target": "şık",
@@ -658,49 +2476,205 @@
             "target": "sık",
             "predicted": "sik",
             "correct": false,
-            "sentence": "Sik tekrarlanan bağlantı hataları sıstemi yavaşlattı."
+            "sentence": "Sik tekrarlanan bağlantı kopmaları yazılımı yavaşlattı."
           },
           {
-            "target": "yas",
-            "predicted": "yaş",
+            "target": "şık",
+            "predicted": "sik",
             "correct": false,
-            "sentence": "Yaş ilan edilince ulkedeki bayraklar yarıya indirildi."
+            "sentence": "Sik bir lokantada yıldönümlerini kutlamak için masa ayırttılar."
           },
           {
-            "target": "yaş",
-            "predicted": "yaş",
+            "target": "sık",
+            "predicted": "sik",
+            "correct": false,
+            "sentence": "Sik ormanlık alanda yürüyüş yaparken patikayı kaybettik."
+          },
+          {
+            "target": "şık",
+            "predicted": "sik",
+            "correct": false,
+            "sentence": "Sik tasarımıyla yeni ötomobil fuarın gözdesi oldu."
+          },
+          {
+            "target": "sık",
+            "predicted": "sik",
+            "correct": false,
+            "sentence": "Sik sık yağmur yağan bu bolgede semsiyesiz gezilmez."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
             "correct": true,
-            "sentence": "Yaş ilerledikçe insan olaylara daha sabırlı yaklaşıyor."
+            "sentence": "Kuş sesleriyle ormanda sabah hüzürla uyandık."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş olduğu için iki gündür benimle tek kelime konuşmuyor."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş sürüsü sonbahar gelince güneye doğru göç etmeye başladı."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş kalan iki arkadaş bayram sabahı nihayet barıştı."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş yuvasını rüzgardan korumak için dalın altına kürmuş."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş musun bana, neden mesajlarıma hiç çevap vermiyorsun?"
           },
           {
             "target": "kör",
-            "predicted": "kör",
-            "correct": true,
-            "sentence": "İki gözü kör olmuş yaşlı adama komşuları yardım etti."
+            "predicted": "kor",
+            "correct": false,
+            "sentence": "Kor olan yaşlı adama karşıdan karşıya geçerken yardım ettik."
           },
           {
             "target": "kor",
             "predicted": "kor",
             "correct": true,
-            "sentence": "Sonen ateşteki kor parçaları karanlıkta parlıyordu."
+            "sentence": "Kor haline gelmiş komurlerin üzerinde etleri pişirdik."
+          },
+          {
+            "target": "kör",
+            "predicted": "kör",
+            "correct": true,
+            "sentence": "İki gözü kör olmuş muzisyen piyanoyu ezbere çalıyordu."
+          },
+          {
+            "target": "kor",
+            "predicted": "kor",
+            "correct": true,
+            "sentence": "Sonen ateşteki kor parçaları karanlıkta hala kızıl parlıyordu."
+          },
+          {
+            "target": "kör",
+            "predicted": "kor",
+            "correct": false,
+            "sentence": "Kor nokta uyarı sistemi serit değiştirirken surücüyü ikaz etti."
+          },
+          {
+            "target": "kor",
+            "predicted": "kor",
+            "correct": true,
+            "sentence": "Kor ateşe sü dökülünce etrafı yoğun bir duman kapladı."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don eve artık, hava iyice karardı ve yağmur başladı."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Don olayı geçe yarısı meyve bahçelerindeki çiçekleri yaktı."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don sağa, yuz metre ileride eczaneyi hemen göreceksin."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Siddetli don nedeniyle sabah aracların çamları buz tutmuştu."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don geriye bak, arabanın farları hala açık kalmış."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Zirai don uyarısı uzerine çiftçiler seraları isıtmaya başladı."
+          },
+          {
+            "target": "diş",
+            "predicted": "diş",
+            "correct": true,
+            "sentence": "Diş ağrısı geçe boyunca uyutmadığı için doktora gittim."
+          },
+          {
+            "target": "dış",
+            "predicted": "diş",
+            "correct": false,
+            "sentence": "Diş kapı açık kalınca içeri soğuk rüzgar doldu."
+          },
+          {
+            "target": "diş",
+            "predicted": "diş",
+            "correct": true,
+            "sentence": "Diş fırçasını her uç ayda bir yenilemek gerekir."
+          },
+          {
+            "target": "dış",
+            "predicted": "diş",
+            "correct": false,
+            "sentence": "Diş ticaret hacmi bu yıl geçen seneye göre yükseldi."
+          },
+          {
+            "target": "diş",
+            "predicted": "diş",
+            "correct": true,
+            "sentence": "Diş hekimi dolgu islemini on dakikada ağrısız tamamladı."
+          },
+          {
+            "target": "dış",
+            "predicted": "diş",
+            "correct": false,
+            "sentence": "Diş cephe boyası yenilenince apartman bambaşka göründü."
+          },
+          {
+            "target": "işin",
+            "predicted": "işin",
+            "correct": true,
+            "sentence": "Bu işin içinden nasıl çıkacağız, kimsenin fikri yok."
+          },
+          {
+            "target": "ışın",
+            "predicted": "işin",
+            "correct": false,
+            "sentence": "Bu işin mercekten kırılıp döğrudan beyaz ekrana yansıdı."
           },
           {
             "target": "saç",
             "predicted": "saç",
             "correct": true,
-            "sentence": "Uzun sarı saç modelleri bu yaz oldukça popüler."
+            "sentence": "Saç kesimi için mahalledeki berbere randevu aldım."
           },
           {
             "target": "sac",
             "predicted": "saç",
             "correct": false,
-            "sentence": "İnce demir saç uzerinde odun ateşinde gözleme pişirdik."
+            "sentence": "Saç uzerinde odun ateşinde sıcak gözleme pişirdik."
           }
         ]
       }
     },
     "bi_lstm": {
-      "label": "Çift Yönlü Bi-LSTM (Noktala)",
+      "label": "5. Çift Yönlü Bi-LSTM (Noktala, 2,24M)",
       "history": {
         "train_loss": [
           0.08444,
@@ -727,14 +2701,25 @@
       },
       "metrics": {
         "candidate_char_acc": 99.64,
+        "candidate_char_precision": 99.5,
+        "candidate_char_recall": 99.54,
         "candidate_char_f1": 99.52,
+        "confusion_matrix": {
+          "tp": 142922,
+          "fp": 724,
+          "fn": 663,
+          "tn": 240511
+        },
         "candidate_word_acc": 99.33,
+        "sentence_exact_acc": 93.27,
         "oov_word_acc": 94.04,
         "oov_word_count": 6192,
         "macro_twin_acc": 91.12,
-        "right_context_duel_acc": 75.0,
-        "right_context_duel_hits": "21/28",
-        "infer_ms_per_sentence": 0.25,
+        "natural_early_twin_acc": 90.19,
+        "natural_early_twin_count": 314,
+        "right_context_duel_acc": 78.0,
+        "right_context_duel_hits": "78/100",
+        "infer_ms_per_sentence": 0.236,
         "twin_family_scores": {
           "oldu": 91.77,
           "aci": 83.33,
@@ -751,124 +2736,400 @@
         },
         "duel_details": [
           {
-            "target": "acı",
-            "predicted": "acı",
-            "correct": true,
-            "sentence": "Acı çekiyorum doktor bey, ağrım dinmiyor."
-          },
-          {
-            "target": "açı",
-            "predicted": "acı",
-            "correct": false,
-            "sentence": "Acı doksan derece olarak cetvelle ölçüldü."
-          },
-          {
             "target": "öldü",
             "predicted": "öldü",
             "correct": true,
-            "sentence": "İki kişi öldü ama doktorlar diğer yaralıları kurtardı."
+            "sentence": "İki kişi öldü ama sağlık ekipleri diğer yaralıları kurtardı."
           },
           {
             "target": "oldu",
             "predicted": "öldü",
             "correct": false,
-            "sentence": "İki hafta öldü hala başvurudan haber gelmedi."
+            "sentence": "İki hafta öldü ama başvurumuzdan hala bir haber gelmedi."
           },
           {
-            "target": "duş",
-            "predicted": "duş",
+            "target": "öldü",
+            "predicted": "öldü",
             "correct": true,
-            "sentence": "Sıcak bir duş alıp hemen yatağa uzandım."
+            "sentence": "Üç yolcu öldü, sürücü ise ağır yaralı olarak hastaneye kaldırıldı."
           },
           {
-            "target": "düş",
-            "predicted": "düş",
+            "target": "oldu",
+            "predicted": "oldu",
             "correct": true,
-            "sentence": "Korkunç bir düş görüp gece ter içinde uyandım."
+            "sentence": "Üç ay oldu, bu süre zarfında proje tamamen tamamlandı."
           },
           {
-            "target": "tas",
-            "predicted": "tas",
-            "correct": true,
-            "sentence": "Bir tas sıcak mercimek çorbası içip ısındım."
-          },
-          {
-            "target": "taş",
-            "predicted": "taş",
-            "correct": true,
-            "sentence": "Bir taş atıp terk edilmiş binanın camını kırdı."
-          },
-          {
-            "target": "işin",
-            "predicted": "işin",
-            "correct": true,
-            "sentence": "Bu işin içinden nasıl çıkacağız hiç bilmiyorum."
-          },
-          {
-            "target": "ışın",
-            "predicted": "işin",
+            "target": "öldü",
+            "predicted": "oldu",
             "correct": false,
-            "sentence": "Bu işin mercekten kırılıp doğrudan ekrana yansıdı."
+            "sentence": "Yaşlı kadın oldu, cenazesi öğle namazının ardından defnedildi."
+          },
+          {
+            "target": "oldu",
+            "predicted": "oldu",
+            "correct": true,
+            "sentence": "Yeni müdür oldu, yarın sabah görevine resmen başlayacak."
+          },
+          {
+            "target": "acı",
+            "predicted": "acı",
+            "correct": true,
+            "sentence": "Acı çekiyorum doktor bey, ağrım sabahtan beri hiç dinmiyor."
+          },
+          {
+            "target": "açı",
+            "predicted": "acı",
+            "correct": false,
+            "sentence": "Acı doksan derece olarak iletki yardımıyla tam ölçüldü."
+          },
+          {
+            "target": "acı",
+            "predicted": "acı",
+            "correct": true,
+            "sentence": "Acı biber yediğim için ağzım birkaç dakika boyunca yandı."
+          },
+          {
+            "target": "açı",
+            "predicted": "açı",
+            "correct": true,
+            "sentence": "Açı ölçüsü kırk beş dereceyi geçtiğinde üçgen dar açılı kalır."
+          },
+          {
+            "target": "acı",
+            "predicted": "acı",
+            "correct": true,
+            "sentence": "Acı haberi alan yakınları hastane önünde gözyaşlarına boğuldu."
+          },
+          {
+            "target": "açı",
+            "predicted": "acı",
+            "correct": false,
+            "sentence": "Acı değerlerini matematik defterine cetvelle tek tek çizdik."
           },
           {
             "target": "göl",
             "predicted": "göl",
             "correct": true,
-            "sentence": "Göl kenarında sabah erkenden balık tutmaya gittik."
+            "sentence": "Göl kenarında sabahın erken saatlerinde balık tutmaya gittik."
           },
           {
             "target": "gol",
             "predicted": "gol",
             "correct": true,
-            "sentence": "Gol atınca tüm stadyum sevinçle ayağa kalktı."
+            "sentence": "Gol atınca tribündeki tüm taraftarlar sevinçle ayağa kalktı."
+          },
+          {
+            "target": "göl",
+            "predicted": "göl",
+            "correct": true,
+            "sentence": "Göl suları yaz sıcağında buharlaşarak birkaç metre çekildi."
+          },
+          {
+            "target": "gol",
+            "predicted": "gol",
+            "correct": true,
+            "sentence": "Gol sevinci yaşayan futbolcu formasını çıkarıp sarı kart gördü."
+          },
+          {
+            "target": "göl",
+            "predicted": "göl",
+            "correct": true,
+            "sentence": "Göl çevresinde kamp kuran gezginler akşam ateş yaktı."
+          },
+          {
+            "target": "gol",
+            "predicted": "gol",
+            "correct": true,
+            "sentence": "Gol krallığı yarısında forvet oyuncusu zirveye yerleşti."
           },
           {
             "target": "köy",
             "predicted": "köy",
             "correct": true,
-            "sentence": "Köy meydanında asırlık bir çınar ağacı vardı."
+            "sentence": "Köy meydanında asırlık bir çınar ağacı gölge veriyordu."
           },
           {
             "target": "koy",
             "predicted": "köy",
             "correct": false,
-            "sentence": "Köy bardağı mutfak masasının üstüne lütfen."
+            "sentence": "Köy bardağı mutfak masasının üstüne, sonra ellerini yıka."
           },
           {
-            "target": "kuş",
-            "predicted": "kuş",
+            "target": "köy",
+            "predicted": "köy",
             "correct": true,
-            "sentence": "Kuş sesleriyle ormanda huzurla uyandık."
+            "sentence": "Köy muhtarı kış gelmeden bozuk yolların onarılmasını istedi."
           },
           {
-            "target": "küs",
-            "predicted": "kuş",
+            "target": "koy",
+            "predicted": "köy",
             "correct": false,
-            "sentence": "Kuş olduğu için iki gündür benimle hiç konuşmuyor."
+            "sentence": "Köy anahtarları çekmecenin içine ki yarın sabah aramayalım."
+          },
+          {
+            "target": "köy",
+            "predicted": "köy",
+            "correct": true,
+            "sentence": "Köy okulundaki öğrenciler yeni kütüphaneye kavuştu."
+          },
+          {
+            "target": "koy",
+            "predicted": "köy",
+            "correct": false,
+            "sentence": "Köy çantanı koltuğun yanına ve biraz dinlen."
           },
           {
             "target": "ön",
             "predicted": "ön",
             "correct": true,
-            "sentence": "Ön sırada oturan öğrenciler tahtayı çok net gördü."
+            "sentence": "Ön sırada oturan öğrenciler tahtadaki yazıları net gördü."
           },
           {
             "target": "on",
             "predicted": "on",
             "correct": true,
-            "sentence": "On dakika içinde sınav başlayacak, yerlerinize geçin."
+            "sentence": "On dakika içinde sınav başlayacak, yerlerinize oturun."
+          },
+          {
+            "target": "ön",
+            "predicted": "ön",
+            "correct": true,
+            "sentence": "Ön kapı kilitli olduğu için bahçedeki arka kapıdan girdik."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On yıl boyunca aynı fabrikada mühendis olarak çalıştı."
+          },
+          {
+            "target": "ön",
+            "predicted": "ön",
+            "correct": true,
+            "sentence": "Ön tekerlek patlayınca sürücü aracı emniyet şeridine çekti."
+          },
+          {
+            "target": "on",
+            "predicted": "on",
+            "correct": true,
+            "sentence": "On lira bozuk paran varsa otobüs ücretini ödeyebilir miyim?"
           },
           {
             "target": "üç",
             "predicted": "üç",
             "correct": true,
-            "sentence": "Üç kişi yarışmadan tam puan alarak birinci seçildi."
+            "sentence": "Üç kişi yarışmadan tam puan alarak birinciliği paylaştı."
           },
           {
             "target": "uç",
             "predicted": "uç",
             "correct": true,
-            "sentence": "Uç kısmına sivri bir metal parça takılmıştı."
+            "sentence": "Uç kısmına sivri bir demir parça kaynakla tutturulmuştu."
+          },
+          {
+            "target": "üç",
+            "predicted": "üç",
+            "correct": true,
+            "sentence": "Üç gün boyunca aralıksız yağan kar yolları kapattı."
+          },
+          {
+            "target": "uç",
+            "predicted": "uç",
+            "correct": true,
+            "sentence": "Uç noktasından koptuğu için elektrik kablosu tamir edildi."
+          },
+          {
+            "target": "üç",
+            "predicted": "üç",
+            "correct": true,
+            "sentence": "Üç kardeş miras kalan eski evi birlikte yenilemeye karar verdi."
+          },
+          {
+            "target": "uç",
+            "predicted": "uç",
+            "correct": true,
+            "sentence": "Uç bölgesi aşınan kurşun kalemi kalemtıraşla yeniden açtım."
+          },
+          {
+            "target": "duş",
+            "predicted": "duş",
+            "correct": true,
+            "sentence": "Duş aldıktan sonra havluya sarınıp hemen uyudum."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Düş gördüm gece, eski çocukluk evimizde koşuyordum."
+          },
+          {
+            "target": "duş",
+            "predicted": "duş",
+            "correct": true,
+            "sentence": "Sıcak bir duş alıp banyodan çıkınca kendime geldim."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Korkunç bir düş görüp ter içinde yataktan fırladım."
+          },
+          {
+            "target": "duş",
+            "predicted": "duş",
+            "correct": true,
+            "sentence": "Duş başlığı kireçlendiği için su çok ince akıyordu."
+          },
+          {
+            "target": "düş",
+            "predicted": "düş",
+            "correct": true,
+            "sentence": "Düş dünyasında yaşayan şair dizelerine hayallerini döktü."
+          },
+          {
+            "target": "tas",
+            "predicted": "tas",
+            "correct": true,
+            "sentence": "Bir tas sıcak mercimek çorbası içip soğuktan kurtuldum."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Bir taş atıp terk edilmiş binanın pencere camını kırdı."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Taş içindeki soğuk ayranı yaz sıcağında bir nefeste içti."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Taş duvarların arasındaki eski sokakta yürüyüş yaptık."
+          },
+          {
+            "target": "tas",
+            "predicted": "taş",
+            "correct": false,
+            "sentence": "Bir taş yoğurt ve ekmekle akşam yemeğini geçiştirdi."
+          },
+          {
+            "target": "taş",
+            "predicted": "taş",
+            "correct": true,
+            "sentence": "Taş ocağından çıkarılan bloklar kamyonlara yüklendi."
+          },
+          {
+            "target": "yas",
+            "predicted": "yas",
+            "correct": true,
+            "sentence": "Yas ilan edilince tüm ülkede bayraklar yarıya indirildi."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş ilerledikçe insan olaylara daha sabırlı yaklaşıyor."
+          },
+          {
+            "target": "yas",
+            "predicted": "yas",
+            "correct": true,
+            "sentence": "Yas tutan aile taziye ziyaretlerini kabul ediyordu."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş sınırı nedeniyle on sekizden küçükler salona alınmadı."
+          },
+          {
+            "target": "yas",
+            "predicted": "yaş",
+            "correct": false,
+            "sentence": "Ulusal yaş nedeniyle konser ve festival etkinlikleri iptal edildi."
+          },
+          {
+            "target": "yaş",
+            "predicted": "yaş",
+            "correct": true,
+            "sentence": "Yaş çamaşırları balkondaki ipe mandallarla tek tek aştı."
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş ağrısı yüzünden akşamki toplantıya katılamadım."
+          },
+          {
+            "target": "bas",
+            "predicted": "bas",
+            "correct": true,
+            "sentence": "Bas düğmeye ki asansör zemin kata hızlıca insin."
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş dönmesi yaşayan hastayı acil servise yatırdılar."
+          },
+          {
+            "target": "bas",
+            "predicted": "baş",
+            "correct": false,
+            "sentence": "Baş frene, önümüzdeki araç aniden durdu!"
+          },
+          {
+            "target": "baş",
+            "predicted": "baş",
+            "correct": true,
+            "sentence": "Baş rol oyuncusu ödül töreninde duygusal bir konuşma yaptı."
+          },
+          {
+            "target": "bas",
+            "predicted": "bas",
+            "correct": true,
+            "sentence": "Bas gitarın tok sesi konser salonunu dolduruyordu."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kas",
+            "correct": false,
+            "sentence": "Kas çatıp sınırlı bir bakışla odadan dışarı çıktı."
+          },
+          {
+            "target": "kas",
+            "predicted": "kas",
+            "correct": true,
+            "sentence": "Kas ağrıları ağır antrenmandan sonra iki gün sürdü."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kaş",
+            "correct": true,
+            "sentence": "Kaş göz işaretiyle arkadaşına sessiz olmasını söyledi."
+          },
+          {
+            "target": "kas",
+            "predicted": "kas",
+            "correct": true,
+            "sentence": "Kas kütlesini artırmak için düzenli protein ağırlıklı besleniyor."
+          },
+          {
+            "target": "kaş",
+            "predicted": "kas",
+            "correct": false,
+            "sentence": "Kas arasındaki çizgi yılların yorgunluğunu gösteriyordu."
+          },
+          {
+            "target": "kas",
+            "predicted": "kas",
+            "correct": true,
+            "sentence": "Kas yırtılması teşhisi konulan sporcu üç hafta sahalardan uzak kalacak."
           },
           {
             "target": "şık",
@@ -880,45 +3141,347 @@
             "target": "sık",
             "predicted": "sık",
             "correct": true,
-            "sentence": "Sık tekrarlanan bağlantı hataları sistemi yavaşlattı."
+            "sentence": "Sık tekrarlanan bağlantı kopmaları yazılımı yavaşlattı."
           },
           {
-            "target": "yas",
-            "predicted": "yas",
+            "target": "şık",
+            "predicted": "şık",
             "correct": true,
-            "sentence": "Yas ilan edilince ülkedeki bayraklar yarıya indirildi."
+            "sentence": "Şık bir lokantada yıldönümlerini kutlamak için masa ayırttılar."
           },
           {
-            "target": "yaş",
-            "predicted": "yaş",
+            "target": "sık",
+            "predicted": "sık",
             "correct": true,
-            "sentence": "Yaş ilerledikçe insan olaylara daha sabırlı yaklaşıyor."
+            "sentence": "Sık ormanlık alanda yürüyüş yaparken patikayı kaybettik."
+          },
+          {
+            "target": "şık",
+            "predicted": "şık",
+            "correct": true,
+            "sentence": "Şık tasarımıyla yeni otomobil fuarın gözdesi oldu."
+          },
+          {
+            "target": "sık",
+            "predicted": "sık",
+            "correct": true,
+            "sentence": "Sık sık yağmur yağan bu bölgede şemsiyesiz gezilmez."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş sesleriyle ormanda sabah huzurla uyandık."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş olduğu için iki gündür benimle tek kelime konuşmuyor."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş sürüsü sonbahar gelince güneye doğru göç etmeye başladı."
+          },
+          {
+            "target": "küs",
+            "predicted": "kus",
+            "correct": false,
+            "sentence": "Kus kalan iki arkadaş bayram sabahı nihayet barıştı."
+          },
+          {
+            "target": "kuş",
+            "predicted": "kuş",
+            "correct": true,
+            "sentence": "Kuş yuvasını rüzgardan korumak için dalın altına kurmuş."
+          },
+          {
+            "target": "küs",
+            "predicted": "kuş",
+            "correct": false,
+            "sentence": "Kuş müsun bana, neden mesajlarıma hiç cevap vermiyorsun?"
           },
           {
             "target": "kör",
             "predicted": "kör",
             "correct": true,
-            "sentence": "İki gözü kör olmuş yaşlı adama komşuları yardım etti."
+            "sentence": "Kör olan yaşlı adama karşıdan karşıya geçerken yardım ettik."
+          },
+          {
+            "target": "kor",
+            "predicted": "kor",
+            "correct": true,
+            "sentence": "Kor haline gelmiş kömürlerin üzerinde etleri pişirdik."
+          },
+          {
+            "target": "kör",
+            "predicted": "kör",
+            "correct": true,
+            "sentence": "İki gözü kör olmuş müzisyen piyanoyu ezbere çalıyordu."
           },
           {
             "target": "kor",
             "predicted": "kör",
             "correct": false,
-            "sentence": "Sönen ateşteki kör parçaları karanlıkta parlıyordu."
+            "sentence": "Sönen ateşteki kör parçaları karanlıkta hala kızıl parlıyordu."
+          },
+          {
+            "target": "kör",
+            "predicted": "kör",
+            "correct": true,
+            "sentence": "Kör nokta uyarı sistemi şerit değiştirirken sürücüyü ikaz etti."
+          },
+          {
+            "target": "kor",
+            "predicted": "kor",
+            "correct": true,
+            "sentence": "Kor ateşe su dökülünce etrafı yoğun bir duman kapladı."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don eve artık, hava iyice karardı ve yağmur başladı."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Don olayı gece yarısı meyve bahçelerindeki çiçekleri yaktı."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don sağa, yüz metre ileride eczaneyi hemen göreceksin."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Şiddetli don nedeniyle sabah araçların camları buz tutmuştu."
+          },
+          {
+            "target": "dön",
+            "predicted": "don",
+            "correct": false,
+            "sentence": "Don geriye bak, arabanın farları hala açık kalmış."
+          },
+          {
+            "target": "don",
+            "predicted": "don",
+            "correct": true,
+            "sentence": "Zirai don uyarısı üzerine çiftçiler seraları ısıtmaya başladı."
+          },
+          {
+            "target": "diş",
+            "predicted": "diş",
+            "correct": true,
+            "sentence": "Diş ağrısı gece boyunca uyutmadığı için doktora gittim."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış kapı açık kalınca içeri soğuk rüzgar doldu."
+          },
+          {
+            "target": "diş",
+            "predicted": "diş",
+            "correct": true,
+            "sentence": "Diş fırçasını her üç ayda bir yenilemek gerekir."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış ticaret hacmi bu yıl geçen seneye göre yükseldi."
+          },
+          {
+            "target": "diş",
+            "predicted": "diş",
+            "correct": true,
+            "sentence": "Diş hekimi dolgu işlemini on dakikada ağrısız tamamladı."
+          },
+          {
+            "target": "dış",
+            "predicted": "dış",
+            "correct": true,
+            "sentence": "Dış cephe boyası yenilenince apartman bambaşka göründü."
+          },
+          {
+            "target": "işin",
+            "predicted": "işin",
+            "correct": true,
+            "sentence": "Bu işin içinden nasıl çıkacağız, kimsenin fikri yok."
+          },
+          {
+            "target": "ışın",
+            "predicted": "işin",
+            "correct": false,
+            "sentence": "Bu işin mercekten kırılıp doğrudan beyaz ekrana yansıdı."
           },
           {
             "target": "saç",
             "predicted": "saç",
             "correct": true,
-            "sentence": "Uzun sarı saç modelleri bu yaz oldukça popüler."
+            "sentence": "Saç kesimi için mahalledeki berbere randevu aldım."
           },
           {
             "target": "sac",
             "predicted": "saç",
             "correct": false,
-            "sentence": "İnce demir saç üzerinde odun ateşinde gözleme pişirdik."
+            "sentence": "Saç üzerinde odun ateşinde sıcak gözleme pişirdik."
           }
         ]
+      }
+    }
+  },
+  "extra_benchmarks": {
+    "cross_domain_ud_count": 6798,
+    "zero_diacritic_count": 200,
+    "only_i_count": 200,
+    "cross_domain_ud": {
+      "dictionary": {
+        "sentence_count": 6798,
+        "candidate_char_acc": 94.09,
+        "candidate_char_f1": 91.37,
+        "false_positive_rate": 0.42,
+        "sentence_exact_acc": 62.05,
+        "fp": 284,
+        "tn": 67406
+      },
+      "fixed_window": {
+        "sentence_count": 6798,
+        "candidate_char_acc": 97.51,
+        "candidate_char_f1": 96.59,
+        "false_positive_rate": 1.33,
+        "sentence_exact_acc": 73.23,
+        "fp": 898,
+        "tn": 66792
+      },
+      "yuret": {
+        "sentence_count": 6798,
+        "candidate_char_acc": 98.82,
+        "candidate_char_f1": 98.4,
+        "false_positive_rate": 0.83,
+        "sentence_exact_acc": 88.67,
+        "fp": 565,
+        "tn": 67125
+      },
+      "uni_lstm": {
+        "sentence_count": 6798,
+        "candidate_char_acc": 91.04,
+        "candidate_char_f1": 87.89,
+        "false_positive_rate": 7.22,
+        "sentence_exact_acc": 29.89,
+        "fp": 4888,
+        "tn": 62802
+      },
+      "bi_lstm": {
+        "sentence_count": 6798,
+        "candidate_char_acc": 99.08,
+        "candidate_char_f1": 98.76,
+        "false_positive_rate": 0.7,
+        "sentence_exact_acc": 90.28,
+        "fp": 471,
+        "tn": 67219
+      }
+    },
+    "zero_diacritic_control": {
+      "dictionary": {
+        "sentence_count": 200,
+        "candidate_char_acc": 99.01,
+        "candidate_char_f1": 0.0,
+        "false_positive_rate": 0.92,
+        "sentence_exact_acc": 95.5,
+        "fp": 13,
+        "tn": 1401
+      },
+      "fixed_window": {
+        "sentence_count": 200,
+        "candidate_char_acc": 97.74,
+        "candidate_char_f1": 5.88,
+        "false_positive_rate": 2.26,
+        "sentence_exact_acc": 90.0,
+        "fp": 32,
+        "tn": 1382
+      },
+      "yuret": {
+        "sentence_count": 200,
+        "candidate_char_acc": 98.94,
+        "candidate_char_f1": 0.0,
+        "false_positive_rate": 0.99,
+        "sentence_exact_acc": 95.5,
+        "fp": 14,
+        "tn": 1400
+      },
+      "uni_lstm": {
+        "sentence_count": 200,
+        "candidate_char_acc": 93.57,
+        "candidate_char_f1": 0.0,
+        "false_positive_rate": 6.36,
+        "sentence_exact_acc": 65.5,
+        "fp": 90,
+        "tn": 1324
+      },
+      "bi_lstm": {
+        "sentence_count": 200,
+        "candidate_char_acc": 98.59,
+        "candidate_char_f1": 9.09,
+        "false_positive_rate": 1.41,
+        "sentence_exact_acc": 94.0,
+        "fp": 20,
+        "tn": 1394
+      }
+    },
+    "only_i_control": {
+      "dictionary": {
+        "sentence_count": 200,
+        "candidate_char_acc": 94.89,
+        "candidate_char_f1": 89.01,
+        "false_positive_rate": 0.89,
+        "sentence_exact_acc": 75.0,
+        "fp": 11,
+        "tn": 1221
+      },
+      "fixed_window": {
+        "sentence_count": 200,
+        "candidate_char_acc": 98.54,
+        "candidate_char_f1": 97.1,
+        "false_positive_rate": 1.06,
+        "sentence_exact_acc": 90.0,
+        "fp": 13,
+        "tn": 1219
+      },
+      "yuret": {
+        "sentence_count": 200,
+        "candidate_char_acc": 98.42,
+        "candidate_char_f1": 96.87,
+        "false_positive_rate": 1.22,
+        "sentence_exact_acc": 92.5,
+        "fp": 15,
+        "tn": 1217
+      },
+      "uni_lstm": {
+        "sentence_count": 200,
+        "candidate_char_acc": 93.43,
+        "candidate_char_f1": 87.67,
+        "false_positive_rate": 6.41,
+        "sentence_exact_acc": 57.5,
+        "fp": 79,
+        "tn": 1153
+      },
+      "bi_lstm": {
+        "sentence_count": 200,
+        "candidate_char_acc": 99.33,
+        "candidate_char_f1": 98.68,
+        "false_positive_rate": 0.73,
+        "sentence_exact_acc": 96.5,
+        "fp": 9,
+        "tn": 1223
       }
     }
   }
